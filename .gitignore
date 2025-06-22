@@ -1,0 +1,14 @@
+# Ignore Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.env
+
+# IDEs
+.idea/
+.vscode/
+
+# macOS system files
+.DS_Store
