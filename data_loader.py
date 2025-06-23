@@ -40,7 +40,7 @@ def clean_data(df: pd.DataFrame) -> pd.DataFrame:
     df["age"].fillna(df["age"].median(), inplace=True)
     df["age"] = df["age"].astype(int)
 
-    # Standardize 'Gender' column
+    # Normalize diverse gender expressions into three main categories
     def standardize_gender(gender):
         gender = str(gender).lower().strip()
         if "male" in gender or gender == "m" or gender == "cis male" or gender == "male (cis)" or gender == "male-ish" or gender == "maile" or gender == "msle" or gender == "malr" or gender == "make":
@@ -50,6 +50,7 @@ def clean_data(df: pd.DataFrame) -> pd.DataFrame:
         else:
             return "Other"
     df["gender"] = df["gender"].apply(standardize_gender)
+    print(f"Unique standardized genders: {df['gender'].unique()}")
 
     # Fill missing values for 'work_interfere' with 'Don\'t know'
     df["work_interfere"].fillna("Don\'t know", inplace=True)
@@ -62,6 +63,7 @@ def clean_data(df: pd.DataFrame) -> pd.DataFrame:
     if "comments" in df.columns:
         df.drop("comments", axis=1, inplace=True)
 
+    # Final cleaned DataFrame ready for analysis
     return df
 
 if __name__ == '__main__':
