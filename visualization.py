@@ -1,7 +1,10 @@
+# Adding all Libaries
 import matplotlib.pyplot as plt
 import seaborn as sns
 import pandas as pd
 import os
+
+# Function to Visualize the Gender Distribution
 
 def plot_gender_distribution(df: pd.DataFrame):
     """
@@ -19,6 +22,7 @@ def plot_gender_distribution(df: pd.DataFrame):
     os.makedirs("plots", exist_ok=True)
     plt.savefig("plots/gender_distribution.png")
     plt.close()
+
 
 def plot_treatment_vs_family_history(df: pd.DataFrame):
     """
