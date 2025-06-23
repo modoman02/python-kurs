@@ -78,8 +78,7 @@ def plot_age_distribution(df: pd.DataFrame):
 #"link" to main.py
 if __name__ == '__main__':
     import sys
-    sys.path.append(os.path.join(os.path.dirname(__file__), ".", ".")) # Add app directory to path
-    from data_loader import load_data, clean_data
+    from core.data_loader import load_data, clean_data
 
     raw_df = load_data()
     cleaned_df = clean_data(raw_df.copy())
