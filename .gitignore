@@ -12,3 +12,7 @@ venv/
 
 # macOS system files
 .DS_Store
+
+# Local-only scripts
+main.py
+visualization.py
