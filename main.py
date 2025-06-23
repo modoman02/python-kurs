@@ -1,7 +1,9 @@
+# Libraries
+
 import os
 import sys
 
-# Add the app directory to the Python path
+# Add the app directory to the Python path - Again this is in Need of Review for Hardcoding Purposes
 sys.path.append(os.path.join(os.path.dirname(__file__), "app"))
 
 from data_loader import load_data, clean_data
@@ -18,7 +20,7 @@ def main():
     cleaned_df = clean_data(raw_df.copy())
     print("Data loading and cleaning complete.")
 
-    # 2. Perform Descriptive Analysis and Statistical Tests
+    # 2. Perform the Basic Descriptive Analysis and Statistical Tests
     print("\nPerforming descriptive analysis and statistical tests...")
     perform_descriptive_analysis(cleaned_df)
 
@@ -47,5 +49,3 @@ def main():
 if __name__ == "__main__":
     main()
 
-
-# Thank you 
