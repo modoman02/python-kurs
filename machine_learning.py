@@ -73,7 +73,7 @@ def perform_logistic_regression(df: pd.DataFrame):
 
 
 if __name__ == '__main__':
-    # this would be an example usage
+    # this would be an example usage (this requires data_loader.py)
     import os
     import sys
     sys.path.append(os.path.join(os.path.dirname(__file__), ".", ".")) # Add app directory to path
