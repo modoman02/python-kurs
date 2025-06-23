@@ -12,11 +12,11 @@ def perform_logistic_regression(df: pd.DataFrame):
         df (pd.DataFrame): The cleaned DataFrame.
 
     Returns:
-        None: Prints model performance metrics.
+        None: Prints the model performance metrics.
     """
     print("\n--- Logistic Regression Analysis ---")
 
-    # Select features and target variable
+    # Select features and target variable. Features to be defined below.
     # Target: 'treatment' (Yes/No)
    
     features = [
@@ -29,30 +29,51 @@ def perform_logistic_regression(df: pd.DataFrame):
     ]
     target = 'treatment'
 
+    # Line Drops the Rows where the Target is NAN (Should imo already be handled by data cleaning, but as a safeguard)
     df.dropna(subset=[target], inplace=True)
 
+    # This ensures that categorical features get encoded and that we use dummies for one-hot encoding
     X = df[features]
     y = df[target]
-
+    
+    #Converting of dichotom variables to to int (0 or 1) for consistency
     for col in X.select_dtypes(include='bool').columns:
         X[col] = X[col].astype(int)
 
     X = pd.get_dummies(X, drop_first=True)
 
-  
+    #Aligns the columns after the one hot encoding to ensure consistent feature sets
+    #This is important if some categories are missing in train / test splits
+    # For Simplicity lets assume the categories are present after get_dummies
+    # Probably handled differently in real world scenario
+
+    # Split the data
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
 
+    # Init and train Logistic Regression Model
     model = LogisticRegression(max_iter=1000, solver='liblinear', random_state=42) # Increased max_iter
     model.fit(X_train, y_train)
 
+    # Predictions
     y_pred = model.predict(X_test)
 
     print(f"Accuracy: {accuracy_score(y_test, y_pred):.2f}")
     print("\nClassification Report:")
     print(classification_report(y_test, y_pred))
 
+     # Optional: This calculates the Feature importance (for interpretation)
+    # Coefficients of the logistic regression model
+    # Note: Interpretation of coefficients for one-hot encoded features can be quiet complex
+    # print("\nFeature Coefficients:")
+    # feature_coefficients = pd.DataFrame({
+    #     \'Feature\': X_train.columns,
+    #     \'Coefficient\': model.coef_[0]
+    # }).sort_values(by=\'Coefficient\', ascending=False)
+    # print(feature_coefficients.head())
+
 
 if __name__ == '__main__':
+    # this would be an example usage
     import os
     import sys
     sys.path.append(os.path.join(os.path.dirname(__file__), ".", ".")) # Add app directory to path
