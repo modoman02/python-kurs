@@ -14,5 +14,3 @@ venv/
 .DS_Store
 
 # Local-only scripts
-main.py
-visualization.py
