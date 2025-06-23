@@ -1,7 +1,7 @@
 import pandas as pd
 from data_loader import load_data
 
-df = load_data()  # <-- use raw data
+df = load_data()  # <-- here once again this is not a good way of defining it. its hard coded. We have to change that for the final review. 
 df.columns = df.columns.str.strip().str.lower()
 
 standardized_gender = df["gender"].str.lower().str.strip().replace({
@@ -43,6 +43,8 @@ standardized_gender = df["gender"].str.lower().str.strip().replace({
     "a little about you": "Other",
     "guy (-ish) ^_^": "Other",
     "p": "Other"
+    # well this is one attempt. It yielded better results. Still im not a fan of this manual approach. Its too prone for mistakes and there must be an automated gender social science item template
+    # which has at least some sort of parallel validity. 
 })
 
 print("\n--- Standardized Gender Counts ---")
