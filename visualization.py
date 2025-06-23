@@ -23,7 +23,7 @@ def plot_gender_distribution(df: pd.DataFrame):
     plt.savefig("plots/gender_distribution.png")
     plt.close()
 
-
+# Function to visualize Treatment vs Family History
 def plot_treatment_vs_family_history(df: pd.DataFrame):
     """
     Plots the relationship between seeking treatment and family history of mental illness.
@@ -40,6 +40,7 @@ def plot_treatment_vs_family_history(df: pd.DataFrame):
     plt.savefig("plots/treatment_vs_family_history.png")
     plt.close()
 
+#Function to visualize Work Interfere Distribution
 def plot_work_interfere_distribution(df: pd.DataFrame):
     """
     Plots the distribution of how mental health interferes with work.
@@ -55,6 +56,8 @@ def plot_work_interfere_distribution(df: pd.DataFrame):
     plt.tight_layout()
     plt.savefig("plots/work_interfere_distribution.png")
     plt.close()
+
+#Function to visualize Age Distribution
 
 def plot_age_distribution(df: pd.DataFrame):
     """
@@ -72,6 +75,7 @@ def plot_age_distribution(df: pd.DataFrame):
     plt.savefig("plots/age_distribution.png")
     plt.close()
 
+#"link" to main.py
 if __name__ == '__main__':
     import sys
     sys.path.append(os.path.join(os.path.dirname(__file__), ".", ".")) # Add app directory to path
