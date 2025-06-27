@@ -1,3 +1,4 @@
+from standardGender import standardize_gender
 import pandas as pd
 import os
 
@@ -44,15 +45,17 @@ def clean_data(df: pd.DataFrame) -> pd.DataFrame:
     df["age"] = df["age"].astype(int)
 
     # Normalize diverse gender expressions into three main categories 
-    def standardize_gender(gender):
-        gender = str(gender).lower().strip()
-        if "male" in gender or gender == "m" or gender == "cis male" or gender == "male (cis)" or gender == "male-ish" or gender == "maile" or gender == "msle" or gender == "malr" or gender == "make":
-            return "Male"
-        elif "female" in gender or gender == "f" or gender == "cis female" or gender == "female (cis)" or gender == "woman" or gender == "fem":
-            return "Female"
-        else:
-            return "Other"
-    df["gender"] = df["gender"].apply(standardize_gender)
+    #def standardize_gender(gender):
+    #    gender = str(gender).lower().strip()
+    #    if "male" in gender or gender == "m" or gender == "cis male" or gender == "male (cis)" or gender == "male-ish" or gender == "maile" or gender == "msle" or gender == "malr" or gender == "make":
+    #        return "Male"
+    #    elif "female" in gender or gender == "f" or gender == "cis female" or gender == "female (cis)" or gender == "woman" or gender == "fem":
+    #        return "Female"
+    #    else:
+    #        return "Other"
+    #df["gender"] = df["gender"].apply(standardize_gender)
+    
+    df = standardize_gender(df)
     print(f"Unique standardized genders: {df['gender'].unique()}")
 
     # Fill missing values for 'work_interfere' with 'Don\'t know'
