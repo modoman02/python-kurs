@@ -12,7 +12,7 @@ FemRegex = re.compile(r'''(?:\w+[- ]|\w*)? # Stands for extra preffixes or compl
                           (?:[- ]\w+|\w*)? # Stands for extra suffixes or complements e.g. /femme, (trans), (cis)
                           |\bf\b''', re.IGNORECASE | re.VERBOSE) # Simply looks for f or F
 
-# Regular expression that matches  "Male" elements
+# Regular expression that matches "Male" elements
 MaleRegex = re.compile(r'''(?:\w+[- ]|\w*)? # Stands for extra preffixes or complements e.g. cis, trans, ostentsibly, kinda
                            (?:Ma|Guy|Boy)   # Matches elements cotaining "ma", "guy", "boy"
                            (?:[- ]\w+|\w*)? # Stands for extra suffixes or complements e.g. (CIS), ?, leaning, -ish
