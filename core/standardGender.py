@@ -14,30 +14,30 @@ MaleRegex = re.compile(r'''(?:\w+[- ]|\w*)? # Stands for extra preffixes or comp
                            |\bm\b''', re.IGNORECASE | re.VERBOSE) # Simply looks for m or M
 
 # Application of regex in data, and returns standardize value
-def regex_application(gender):
-    gender: str = gender # The regex already handles the lower/upper case and the extra spaces
+def regex_application(gender: str) -> str:
+    gender = gender # The regex already handles the lower/upper case and the extra spaces
     if gender in maleGroup: return "Male"
     elif gender in femaleGroup: return "Female"
     else: "Other"
     
 # Load data to standardize
-def standardize_gender(df):
-    df: pd.DataFrame = df
+def standardize_gender(df: pd.DataFrame) -> pd.DataFrame:
+    df = df
 
+    # Gender-specific data frames creation
     fem_df = df[df['Gender'].str.contains(FemRegex)] # Data frame filtered for group "Female"
 
-    # Since words like "female" and "woman" have the words "male" and "man" in them, it is necessary to apply the male regex to a data frame without female gender
-    nonFem_df = df[~df['Gender'].str.contains(FemRegex)]
+    nonFem_df = df[~df['Gender'].str.contains(FemRegex)] # Since words like "female" and "woman" have the words "male" and "man" in them, it is necessary to apply the male regex to a data frame without female gender
     male_df = nonFem_df[nonFem_df['Gender'].str.contains(MaleRegex)] # Data frame filtered for group "Male"
 
     other_df = nonFem_df[~nonFem_df['Gender'].str.contains(MaleRegex)] # Data frame filtered for group "Other"
 
-    # Arrays with the elements assigned to each group
+    # Arrays with the custom elements inputed by each group
     femaleGroup = fem_df['Gender'].unique()
     maleGroup = male_df['Gender'].unique()
     otherGroup = other_df['Gender'].unique()
 
-    # Standardize genders through regular expression
+    # Standardization of gender property using regular expressions
     df['Gender'] = df['Gender'].apply(regex_application)
 
     return df
