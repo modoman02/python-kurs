@@ -1,26 +1,44 @@
+from data_loader import load_data
 import pandas as pd
 import re
 
 
-df = pd.read_csv('survey.csv')
+df = load_data()
 survGen = df['Gender'].unique()
 
-# Regular expression that matches  words containing "fem", "wom", "gir" or simply "f"
-FemRegex = re.compile(r'''(?:\w+[- ]|\w*)?
-                          (?:Fem|Wom|Gir)
-                          (?:[- ]\w+|\w*)?
-                          |\bf\b''', re.IGNORECASE | re.VERBOSE)
+# Regular expression that matches "Female" elements
+FemRegex = re.compile(r'''(?:\w+[- ]|\w*)? # Stands for extra preffixes or complements e.g. Trans-, cis
+                          (?:Fem|Wom|Gir)  # Matches elements containing "fem", "wom", "gir"
+                          (?:[- ]\w+|\w*)? # Stands for extra suffixes or complements e.g. /femme, (trans), (cis)
+                          |\bf\b''', re.IGNORECASE | re.VERBOSE) # Simply looks for f or F
 
-femGen = df[df['Gender'].str.contains(FemRegex)] # Rows containing Female Gender
+# Regular expression that matches  "Male" elements
+MaleRegex = re.compile(r'''(?:\w+[- ]|\w*)? # Stands for extra preffixes or complements e.g. cis, trans, ostentsibly, kinda
+                           (?:Ma|Guy|Boy)   # Matches elements cotaining "ma", "guy", "boy"
+                           (?:[- ]\w+|\w*)? # Stands for extra suffixes or complements e.g. (CIS), ?, leaning, -ish
+                           |\bm\b''', re.IGNORECASE | re.VERBOSE) # Simply looks for m or M
 
-# Regular expression that matches  words containing "ma", "guy", "boy" or simply "m"
-MaleRegex = re.compile(r'''(?:\w+[- ]|\w*)? 
-                           (?:Ma|Guy|Boy)
-                           (?:[- ]\w+|\w*)?
-                           |\bm\b''', re.IGNORECASE | re.VERBOSE)
+fem_df = df[df['Gender'].str.contains(FemRegex)] # Rows containing Female Gender
 
-nonFemGen = df[~df['Gender'].str.contains(FemRegex)]
 # Since words like "female" and "woman" have the words "male" and "man" in them, it is necessary to apply the male regex to a data frame without female gender
-maleGen = nonFemGen[nonFemGen['Gender'].str.contains(MaleRegex)]
+nonFem_df = df[~df['Gender'].str.contains(FemRegex)]
+male_df = nonFem_df[nonFem_df['Gender'].str.contains(MaleRegex)]
 
-otherGen = nonFemGen[~nonFemGen['Gender'].str.contains(MaleRegex)]
+other_df = nonFem_df[~nonFem_df['Gender'].str.contains(MaleRegex)]
+
+# Arrays with words assigned to each group
+femaleGroup = fem_df['Gender'].unique()
+maleGroup = male_df['Gender'].unique()
+otherGroup = other_df['Gender'].unique()
+
+# Function of standardization
+def standardize_gender(gender):
+    gender = str(gender) # The regex already handles the lower/upper case and the extra spaces
+    if gender in maleGroup: return "Male"
+    elif gender in femaleGroup: return "Female"
+    else: "Other"
+
+
+
+
+
