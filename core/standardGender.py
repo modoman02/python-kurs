@@ -12,13 +12,6 @@ MaleRegex = re.compile(r'''(?:\w+[- ]|\w*)? # Stands for extra preffixes or comp
                            (?:Ma|Guy|Boy)   # Matches elements cotaining "ma", "guy", "boy"
                            (?:[- ]\w+|\w*)? # Stands for extra suffixes or complements e.g. (CIS), ?, leaning, -ish
                            |\bm\b''', re.IGNORECASE | re.VERBOSE) # Simply looks for m or M
-
-# Application of regex in data, and returns standardize value
-def regex_application(gender: str) -> str:
-    gender = gender # The regex already handles the lower/upper case and the extra spaces
-    if gender in maleGroup: return "Male"
-    elif gender in femaleGroup: return "Female"
-    else: "Other"
     
 # Load data to standardize
 def standardize_gender(df: pd.DataFrame) -> pd.DataFrame:
@@ -36,6 +29,13 @@ def standardize_gender(df: pd.DataFrame) -> pd.DataFrame:
     femaleGroup = fem_df['Gender'].unique()
     maleGroup = male_df['Gender'].unique()
     otherGroup = other_df['Gender'].unique()
+
+    # Application of regex in data, and returns standardize value
+    def regex_application(gender: str) -> str:
+        gender = gender # The regex already handles the lower/upper case and the extra spaces
+        if gender in maleGroup: return "Male"
+        elif gender in femaleGroup: return "Female"
+        else: "Other"
 
     # Standardization of gender property using regular expressions
     df['Gender'] = df['Gender'].apply(regex_application)
