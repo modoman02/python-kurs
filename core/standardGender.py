@@ -5,13 +5,15 @@ import re
 FemRegex = re.compile(r'''(?:\w+[- ]|\w*)? # Stands for extra preffixes or complements e.g. Trans-, cis
                           (?:Fem|Wom|Gir)  # Matches elements containing "fem", "wom", "gir"
                           (?:[- ]\w+|\w*)? # Stands for extra suffixes or complements e.g. /femme, (trans), (cis)
-                          |\bf\b''', re.IGNORECASE | re.VERBOSE) # Simply looks for f or F
+                          |\bf\b''',       # Simply looks for f or F
+                          re.IGNORECASE | re.VERBOSE) 
 
 # Regular expression that matches "Male" elements
 MaleRegex = re.compile(r'''(?:\w+[- ]|\w*)? # Stands for extra preffixes or complements e.g. cis, trans, ostentsibly, kinda
                            (?:Ma|Guy|Boy)   # Matches elements cotaining "ma", "guy", "boy"
                            (?:[- ]\w+|\w*)? # Stands for extra suffixes or complements e.g. (CIS), ?, leaning, -ish
-                           |\bm\b''', re.IGNORECASE | re.VERBOSE) # Simply looks for m or M
+                           |\bm\b''',       # Simply looks for m or M
+                            re.IGNORECASE | re.VERBOSE)
     
 # Load data to standardize
 def standardize_gender(df: pd.DataFrame) -> pd.DataFrame:
@@ -30,14 +32,14 @@ def standardize_gender(df: pd.DataFrame) -> pd.DataFrame:
     maleGroup = male_df['Gender'].unique()
     otherGroup = other_df['Gender'].unique()
 
-    # Application of regex in data, and returns standardize value
+    # Application of regex in data, and return of a standard value
     def regex_application(gender: str) -> str:
         gender = gender # The regex already handles the lower/upper case and the extra spaces
         if gender in maleGroup: return "Male"
         elif gender in femaleGroup: return "Female"
-        else: "Other"
+        else: return "Other"
 
-    # Standardization of gender property using regular expressions
+    # Application of gender standardization property using regular expressions
     df['Gender'] = df['Gender'].apply(regex_application)
 
     return df
