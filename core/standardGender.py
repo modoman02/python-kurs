@@ -2,15 +2,15 @@ import pandas as pd
 import re
 
 # Regular expression that matches "Female" elements
-FemRegex = re.compile(r'''(?:\w+[- ]|\w*)? # Stands for extra preffixes or complements e.g. Trans-, cis
+FemRegex = re.compile(r'''(?:\w+[- ]|\w*)? # Stands for extra prefixes or complements e.g. Trans-, cis
                           (?:Fem|Wom|Gir)  # Matches elements containing "fem", "wom", "gir"
                           (?:[- ]\w+|\w*)? # Stands for extra suffixes or complements e.g. /femme, (trans), (cis)
                           |\bf\b''',       # Simply looks for f or F
                           re.IGNORECASE | re.VERBOSE) 
 
 # Regular expression that matches "Male" elements
-MaleRegex = re.compile(r'''(?:\w+[- ]|\w*)? # Stands for extra preffixes or complements e.g. cis, trans, ostentsibly, kinda
-                           (?:Ma|Guy|Boy)   # Matches elements cotaining "ma", "guy", "boy"
+MaleRegex = re.compile(r'''(?:\w+[- ]|\w*)? # Stands for extra prefixes or complements e.g. cis, trans, ostentsibly, kinda
+                           (?:Ma|Guy|Boy)   # Matches elements containing "ma", "guy", "boy"
                            (?:[- ]\w+|\w*)? # Stands for extra suffixes or complements e.g. (CIS), ?, leaning, -ish
                            |\bm\b''',       # Simply looks for m or M
                             re.IGNORECASE | re.VERBOSE)
@@ -27,7 +27,7 @@ def standardize_gender(df: pd.DataFrame) -> pd.DataFrame:
 
     other_df = nonFem_df[~nonFem_df['gender'].str.contains(MaleRegex)] # Data frame filtered for group "Other"
 
-    # Arrays with the custom elements inputed by each group
+    # Arrays with the custom elements inputted by each group
     femaleGroup = fem_df['gender'].unique()
     maleGroup = male_df['gender'].unique()
     otherGroup = other_df['gender'].unique()
