@@ -43,3 +43,6 @@ def standardize_gender(df: pd.DataFrame) -> pd.DataFrame:
     df['gender'] = df['gender'].apply(regex_application)
 
     return df
+
+if __name__ == '__main__':
+    from preprocessing.data_loader import load_data

@@ -1,4 +1,4 @@
-from core.standardGender import standardize_gender
+from preprocessing.standardGender import standardize_gender
 import pandas as pd
 import os
 

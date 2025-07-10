@@ -61,7 +61,7 @@ def perform_logistic_regression(df: pd.DataFrame):
     print("\nClassification Report:")
     print(classification_report(y_test, y_pred))
 
-     # Optional: This calculates the Feature importance (for interpretation)
+    ## Optional: This calculates the Feature importance (for interpretation)
     # Coefficients of the logistic regression model
     # Note: Interpretation of coefficients for one-hot encoded features can be quiet complex
     # print("\nFeature Coefficients:")
@@ -76,7 +76,7 @@ if __name__ == '__main__':
     # this would be an example usage (this requires data_loader.py)
     import os
     import sys
-    from core.data_loader import load_data, clean_data
+    from preprocessing.data_loader import load_data, clean_data
 
     raw_df = load_data()
     cleaned_df = clean_data(raw_df.copy())

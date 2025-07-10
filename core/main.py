@@ -1,12 +1,11 @@
 # Libraries
-
 import os
 import sys
 
 # Add the app directory to the Python path - Again this is in Need of Review for Hardcoding Purposes
 sys.path.append(os.path.join(os.path.dirname(__file__), "app"))
 
-from core.data_loader import load_data, clean_data
+from preprocessing.data_loader import load_data, clean_data
 from core.analysis import perform_descriptive_analysis, perform_chi_squared_test
 from core.machine_learning import perform_logistic_regression
 from core.visualization import (
