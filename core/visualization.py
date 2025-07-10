@@ -5,7 +5,6 @@ import pandas as pd
 import os
 
 # Function to Visualize the Gender Distribution
-
 def plot_gender_distribution(df: pd.DataFrame):
     """
     Plots the distribution of gender in the dataset.
@@ -31,14 +30,26 @@ def plot_treatment_vs_family_history(df: pd.DataFrame):
     Args:
         df (pd.DataFrame): The cleaned DataFrame.
     """
-    plt.figure(figsize=(10, 7))
-    sns.countplot(x="family_history", hue="treatment", data=df, palette="magma")
-    plt.title("Treatment Seeking Behavior vs. Family History of Mental Illness")
+    # Calculate treatment rate per family history group (TreatmentSearch/Total)
+    treatment_rate = (
+        df[df["treatment"] == "Yes"].groupby("family_history").size() 
+        / df.groupby("family_history").size()
+        ).reset_index(name="treatment_rate")
+
+    # Convert numeric data to percentage
+    treatment_rate["treatment_rate"] *= 100
+
+    # Plot
+    plt.figure(figsize=(8, 6))
+    sns.barplot(x="family_history", y="treatment_rate", data=treatment_rate, palette="magma")
+    plt.title("Percentage of People Seeking Treatment by Family History")
     plt.xlabel("Family History of Mental Illness")
-    plt.ylabel("Count")
+    plt.ylabel("Percentage Seeking Treatment (%)")
+    plt.ylim(0, 100)
     plt.tight_layout()
     plt.savefig("plots/treatment_vs_family_history.png")
     plt.close()
+
 
 #Function to visualize Work Interfere Distribution
 def plot_work_interfere_distribution(df: pd.DataFrame):
@@ -58,7 +69,6 @@ def plot_work_interfere_distribution(df: pd.DataFrame):
     plt.close()
 
 #Function to visualize Age Distribution
-
 def plot_age_distribution(df: pd.DataFrame):
     """
     Plots the distribution of age.
@@ -67,7 +77,7 @@ def plot_age_distribution(df: pd.DataFrame):
         df (pd.DataFrame): The cleaned DataFrame.
     """
     plt.figure(figsize=(10, 7))
-    sns.histplot(df["age"], bins=20, kde=True, palette="plasma")
+    sns.histplot(df, x="age", bins=20, kde=True, palette="plasma")
     plt.title("Age Distribution of Respondents")
     plt.xlabel("Age")
     plt.ylabel("Count")
