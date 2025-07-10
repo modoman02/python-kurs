@@ -38,9 +38,9 @@ def clean_data(df: pd.DataFrame) -> pd.DataFrame:
     df.columns = df.columns.str.lower().str.replace(" ", "_")
 
     # Handle 'Age' column
-    df["age"] = pd.to_numeric(df["age"], errors="coerce") # Convert to numeric, coerce errors to NaN, then fill NaN with median (This imputation has huge conceptual implications which are not always recommended).
+    df["age"] = pd.to_numeric(df["age"], errors="coerce") # Convert to numeric, coerce errors to NaN.
     df = df[(df["age"] >= 18) & (df["age"] <= 100)] # Filter out all Ages below 18 and above 100.
-    df["age"].fillna(df["age"].median(), inplace=True)
+    df["age"].fillna(df["age"].median(), inplace=True) # Fill NaN value with median (This imputation has huge statistical implications which are not always recommended).
     df["age"] = df["age"].astype(int)
 
     # Normalize diverse gender expressions into three main categories 
