@@ -45,4 +45,4 @@ def standardize_gender(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 if __name__ == '__main__':
-    from preprocessing.data_loader import load_data
+    from loading.data_loader import load_data

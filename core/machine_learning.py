@@ -76,7 +76,7 @@ if __name__ == '__main__':
     # this would be an example usage (this requires data_loader.py)
     import os
     import sys
-    from preprocessing.data_loader import load_data, clean_data
+    from loading.data_loader import load_data, clean_data
 
     raw_df = load_data()
     cleaned_df = clean_data(raw_df.copy())
