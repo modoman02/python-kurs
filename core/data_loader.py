@@ -38,9 +38,8 @@ def clean_data(df: pd.DataFrame) -> pd.DataFrame:
     df.columns = df.columns.str.lower().str.replace(" ", "_")
 
     # Handle 'Age' column
-    # Convert to numeric, coerce errors to NaN, then fill NaN with median --> This imputation has huge conceptual implications which are not recommended. We have to talk about this.
-    df["age"] = pd.to_numeric(df["age"], errors="coerce")
-    df = df[(df["age"] >= 18) & (df["age"] <= 100)] # Filter out all Ages below 18 and above 100. This we have to explain. I need to find a study for this scientific practice. 
+    df["age"] = pd.to_numeric(df["age"], errors="coerce") # Convert to numeric, coerce errors to NaN, then fill NaN with median (This imputation has huge conceptual implications which are not always recommended).
+    df = df[(df["age"] >= 18) & (df["age"] <= 100)] # Filter out all Ages below 18 and above 100.
     df["age"].fillna(df["age"].median(), inplace=True)
     df["age"] = df["age"].astype(int)
 
