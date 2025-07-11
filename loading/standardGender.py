@@ -1,48 +1,64 @@
+from typing import List, Tuple
+import numpy as np
 import pandas as pd
 import re
 
 # Regular expression that matches "Female" elements
-FemRegex = re.compile(r'''(?:\w+[- ]|\w*)? # Stands for extra prefixes or complements e.g. Trans-, cis
-                          (?:Fem|Wom|Gir)  # Matches elements containing "fem", "wom", "gir"
-                          (?:[- ]\w+|\w*)? # Stands for extra suffixes or complements e.g. /femme, (trans), (cis)
-                          |\bf\b''',       # Simply looks for f or F
-                          re.IGNORECASE | re.VERBOSE) 
+FemRegex = re.compile(r'''(?:\w+[- ]|\w*).*? # Stands for extra prefixes or complements e.g. Trans-, cis
+                        (?:Fem|Wom|Gir)  # Matches elements containing "fem", "wom", "gir"
+                        (?:[- ]\w+|\w*)? # Stands for extra suffixes or complements e.g. /femme, (trans), (cis)
+                        |\bf\b''',       # Simply looks for f or F
+                        re.IGNORECASE | re.VERBOSE) 
 
 # Regular expression that matches "Male" elements
-MaleRegex = re.compile(r'''(?:\w+[- ]|\w*)? # Stands for extra prefixes or complements e.g. cis, trans, ostentsibly, kinda
-                           (?:Ma|Guy|Boy)   # Matches elements containing "ma", "guy", "boy"
-                           (?:[- ]\w+|\w*)? # Stands for extra suffixes or complements e.g. (CIS), ?, leaning, -ish
-                           |\bm\b''',       # Simply looks for m or M
+MaleRegex = re.compile(rf'''^(?!{FemRegex.pattern}) # Since words like "female" and "woman" contain "male" and "man", it is necessary to remove female expressions first
+                        (?:\w+[- ]|\w*).*? # Stands for extra prefixes or complements e.g. cis, trans, ostentsibly, kinda
+                        (?:Ma|Guy|Boy)   # Matches elements containing "ma", "guy", "boy"
+                        (?:[- ]\w+|\w*)? # Stands for extra suffixes or complements e.g. (CIS), ?, leaning, -ish
+                        |\bm\b''',       # Simply looks for m or M
                             re.IGNORECASE | re.VERBOSE)
-    
-# Load data to standardize
+
+# Groups the gender values into standardized groups
+def gender_grouping(df: pd.DataFrame) -> Tuple[List[pd.Series], List[np.ndarray]]:
+    # Boolean data frames creation for gender grouping
+    is_fem = df['gender'].str.contains(FemRegex, na=False) # Boolean df for female expressions
+
+    is_male = df['gender'].str.contains(MaleRegex, na=False) # Boolean df for male expressions
+
+    is_other = ~is_fem & ~is_male # Boolean df for other gender expressions
+
+    # Arrays that contained the classified custom elements inputted in each group
+    femaleGroup = df[is_fem]['gender'].unique()
+    maleGroup = df[is_male]['gender'].unique()
+    otherGroup = df[is_other]['gender'].unique()
+
+    return [is_fem, is_male, is_other], [femaleGroup, maleGroup, otherGroup]
+
+# Application of regex in data and return of df with gender standard values
 def standardize_gender(df: pd.DataFrame) -> pd.DataFrame:
-    df = df
+    [is_fem, is_male, is_other], _ = gender_grouping(df)
 
-    # Gender-specific data frames creation
-    fem_df = df[df['gender'].str.contains(FemRegex)] # Data frame filtered for group "Female"
-
-    nonFem_df = df[~df['gender'].str.contains(FemRegex)] # Since words like "female" and "woman" have the words "male" and "man" in them, it is necessary to apply the male regex to a data frame without female gender
-    male_df = nonFem_df[nonFem_df['gender'].str.contains(MaleRegex)] # Data frame filtered for group "Male"
-
-    other_df = nonFem_df[~nonFem_df['gender'].str.contains(MaleRegex)] # Data frame filtered for group "Other"
-
-    # Arrays with the custom elements inputted by each group
-    femaleGroup = fem_df['gender'].unique()
-    maleGroup = male_df['gender'].unique()
-    otherGroup = other_df['gender'].unique()
-
-    # Application of regex in data, and return of a standard value
-    def regex_application(gender: str) -> str:
-        gender = gender # The regex already handles the lower/upper case and the extra spaces
-        if gender in maleGroup: return "Male"
-        elif gender in femaleGroup: return "Female"
-        else: return "Other"
-
-    # Application of gender standardization property using regular expressions
-    df['gender'] = df['gender'].apply(regex_application)
+    # Change of data values to a standardized element
+    df.loc[is_fem, 'gender'] = 'Female'
+    df.loc[is_male, 'gender'] = 'Male'
+    df.loc[is_other, 'gender'] = 'Other'
 
     return df
 
 if __name__ == '__main__':
     from loading.data_loader import load_data
+
+    raw_df = load_data()
+    raw_df.columns = raw_df.columns.str.lower()
+
+    standardize_gender(raw_df.copy())
+    print("\n--- Changed genders to a standard value: ---")
+    print(raw_df.head())
+
+    _, genderElements = gender_grouping(raw_df)
+    print("\nElements in \"Female\" group:")
+    print(genderElements[0])
+    print("\nElements in \"Male\" group:")
+    print(genderElements[1])
+    print("\nElements in \"Other\" group:")
+    print(genderElements[2])

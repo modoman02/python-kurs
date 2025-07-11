@@ -3,7 +3,7 @@ import pandas as pd
 def load_data(file_path: str = "data/survey.csv") -> pd.DataFrame:
     """
     Loads the Mental Health in Tech Survey dataset from a local CSV file.
-    I will have to explain or attach in the ReadME how to load the Data from Keggle.
+    I will have to explain or attach in the ReadME how to load the Data from Kaggle.
     Obviously here key word: Hard Coded
 
     Args: 
