@@ -13,7 +13,7 @@ def plot_gender_distribution(df: pd.DataFrame):
         df (pd.DataFrame): The cleaned DataFrame.
     """
     plt.figure(figsize=(8, 6))
-    sns.countplot(x="gender", data=df, palette="viridis")
+    sns.countplot(x="gender", hue="gender", data=df, palette="viridis", legend=False)
     plt.title("Distribution of Gender")
     plt.xlabel("Gender")
     plt.ylabel("Count")
@@ -41,7 +41,7 @@ def plot_treatment_vs_family_history(df: pd.DataFrame):
 
     # Plot
     plt.figure(figsize=(8, 6))
-    sns.barplot(x="family_history", y="treatment_rate", data=treatment_rate, palette="magma")
+    sns.barplot(x="family_history", y="treatment_rate", hue="family_history", data=treatment_rate, palette="magma", legend=False)
     plt.title("Percentage of People Seeking Treatment by Family History")
     plt.xlabel("Family History of Mental Illness")
     plt.ylabel("Percentage Seeking Treatment (%)")
@@ -49,7 +49,6 @@ def plot_treatment_vs_family_history(df: pd.DataFrame):
     plt.tight_layout()
     plt.savefig("plots/treatment_vs_family_history.png")
     plt.close()
-
 
 #Function to visualize Work Interfere Distribution
 def plot_work_interfere_distribution(df: pd.DataFrame):
@@ -60,7 +59,7 @@ def plot_work_interfere_distribution(df: pd.DataFrame):
         df (pd.DataFrame): The cleaned DataFrame.
     """
     plt.figure(figsize=(10, 7))
-    sns.countplot(x="work_interfere", data=df, palette="cividis")
+    sns.countplot(x="work_interfere", hue="work_interfere", data=df, palette="cividis", legend=False)
     plt.title("How Mental Health Interferes with Work")
     plt.xlabel("Work Interference")
     plt.ylabel("Count")
@@ -77,7 +76,7 @@ def plot_age_distribution(df: pd.DataFrame):
         df (pd.DataFrame): The cleaned DataFrame.
     """
     plt.figure(figsize=(10, 7))
-    sns.histplot(df, x="age", bins=20, kde=True, palette="plasma")
+    sns.histplot(df, x="age", hue="gender", bins=20, kde=True, palette="plasma")
     plt.title("Age Distribution of Respondents")
     plt.xlabel("Age")
     plt.ylabel("Count")
@@ -97,5 +96,3 @@ if __name__ == '__main__':
     plot_treatment_vs_family_history(cleaned_df)
     plot_work_interfere_distribution(cleaned_df)
     plot_age_distribution(cleaned_df)
-
-
