@@ -61,8 +61,8 @@ if __name__ == "__main__":
     import os
     import sys
     sys.path.append(os.path.join(os.path.dirname(__file__), ".", ".")) # Add app directory to path
-    from loading.data_loader import load_data
-    from loading.data_cleaner import clean_data
+    from loader.data_loader import load_data
+    from loader.data_cleaner import clean_data
 
     raw_df = load_data()
     cleaned_df = clean_data(raw_df.copy())

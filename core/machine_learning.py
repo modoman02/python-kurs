@@ -74,8 +74,8 @@ def perform_logistic_regression(df: pd.DataFrame):
 
 if __name__ == '__main__':
     # this would be an example usage (this requires data_loader.py)
-    from loading.data_loader import load_data
-    from loading.data_cleaner import clean_data
+    from loader.data_loader import load_data
+    from loader.data_cleaner import clean_data
 
     raw_df = load_data()
     cleaned_df = clean_data(raw_df.copy())

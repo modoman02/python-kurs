@@ -87,8 +87,8 @@ def plot_age_distribution(df: pd.DataFrame):
 
 #"link" to main.py
 if __name__ == '__main__':
-    from loading.data_loader import load_data
-    from loading.data_cleaner import clean_data
+    from loader.data_loader import load_data
+    from loader.data_cleaner import clean_data
 
     raw_df = load_data()
     cleaned_df = clean_data(raw_df.copy())

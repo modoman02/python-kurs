@@ -5,8 +5,8 @@ import sys
 # Add the app directory to the Python path - Again this is in Need of Review for Hardcoding Purposes
 sys.path.append(os.path.join(os.path.dirname(__file__), "app"))
 
-from loading.data_loader import load_data
-from loading.data_cleaner import clean_data
+from loader.data_loader import load_data
+from loader.data_cleaner import clean_data
 from core.analysis import perform_descriptive_analysis, perform_chi_squared_test
 from core.machine_learning import perform_logistic_regression
 from core.visualization import (
@@ -20,10 +20,10 @@ def main():
     print("Starting Mental Health in Tech Industry Analysis Project...")
 
     # 1. Load and Clean Data
-    print("\nLoading and cleaning data...")
+    print("\nloader and cleaning data...")
     raw_df = load_data()
     cleaned_df = clean_data(raw_df.copy())
-    print("Data loading and cleaning complete.")
+    print("Data loader and cleaning complete.")
 
     # 2. Perform the Basic Descriptive Analysis and Statistical Tests
     print("\nPerforming descriptive analysis and statistical tests...")

@@ -1,5 +1,5 @@
-from loading.standardGender import standardize_gender
-from loading.data_loader import load_data
+from loader.standardGender import standardize_gender
+from loader.data_loader import load_data
 import pandas as pd
 
 def clean_data(df: pd.DataFrame) -> pd.DataFrame:
@@ -44,6 +44,8 @@ def clean_data(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 if __name__ == '__main__':
+    from loader.data_loader import load_data
+    
     # Example usage:
     raw_df = load_data()
     print("\nRaw Data Head:")
