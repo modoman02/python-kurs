@@ -22,15 +22,14 @@ def clean_data(df: pd.DataFrame) -> pd.DataFrame:
     # Handle 'Age' column
     df["age"] = pd.to_numeric(df["age"], errors="coerce") # Convert to numeric, coerce errors to NaN.
     df = df[(df["age"] >= 18) & (df["age"] <= 100)] # Filter out all Ages below 18 and above 100.
-    df["age"].fillna(df["age"].median(), inplace=True) # Fill NaN value with median (This imputation has huge statistical implications which are not always recommended).
+    df["age"] = df["age"].fillna(df["age"].median()) # Fill NaN value with median (This imputation has huge statistical implications which are not always recommended).
     df["age"] = df["age"].astype(int)
 
     # Normalize diverse gender expressions into three main categories 
     df = standardize_gender(df)
-    print(f"Unique standardized genders: {df['gender'].unique()}")
 
     # Fill missing values for 'work_interfere' with 'Don\'t know'
-    df["work_interfere"].fillna("Don\'t know", inplace=True)
+    df["work_interfere"] = df["work_interfere"].fillna("Don\'t know")
 
     # Convert 'self_employed' and 'remote_work' to boolean /dichotom where applicable
     df["self_employed"] = df["self_employed"].map({'Yes': True, 'No': False})

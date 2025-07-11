@@ -15,5 +15,5 @@ def load_data(file_path: str = "data/survey.csv") -> pd.DataFrame:
     """
     print(f"Loading dataset from {file_path}...")
     df = pd.read_csv(file_path)
-    print("Dataset loaded successfully.")
+    print(">>> Dataset loaded successfully")
     return df

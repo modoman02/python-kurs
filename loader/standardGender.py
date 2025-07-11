@@ -50,6 +50,10 @@ if __name__ == '__main__':
     raw_df = load_data()
     raw_df.columns = raw_df.columns.str.lower()
 
+    st_df = standardize_gender(raw_df.copy())
+    print("\n--- Changed genders to a standard value: ---")
+    print(st_df.head())
+
     _, genderElements = gender_grouping(raw_df)
     print("\nElements in \"Female\" group:")
     print(genderElements[0])
@@ -57,7 +61,3 @@ if __name__ == '__main__':
     print(genderElements[1])
     print("\nElements in \"Other\" group:")
     print(genderElements[2])
-
-    standardize_gender(raw_df)
-    print("\n--- Changed genders to a standard value: ---")
-    print(raw_df.head())

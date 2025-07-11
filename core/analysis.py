@@ -57,7 +57,7 @@ def perform_chi_squared_test(df: pd.DataFrame, col1: str, col2: str):
         print(f"Conclusion: There is no significant association between {col1} and {col2} (p >= 0.05).")
 
 if __name__ == "__main__":
-        # Example usage (requires data_loader.py)
+    # Example usage
     import os
     import sys
     sys.path.append(os.path.join(os.path.dirname(__file__), ".", ".")) # Add app directory to path

@@ -33,12 +33,13 @@ def perform_logistic_regression(df: pd.DataFrame):
     df.dropna(subset=[target], inplace=True)
 
     # This ensures that categorical features get encoded and that we use dummies for one-hot encoding
-    X = df[features]
+    X = df[features].copy()
     y = df[target]
     
-    #Converting of dichotom variables to to int (0 or 1) for consistency
-    for col in X.select_dtypes(include='bool').columns:
-        X[col] = X[col].astype(int)
+    #Converting of dichotom variables to int (0 or 1) for consistency
+    bool_cols = X.select_dtypes(include='bool').columns
+    # X[bool_cols] = X[bool_cols].astype(int) # Rises a warning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas.
+    for col in bool_cols: X[col] = X[col].astype(int)  # This replaces the whole series, so pandas gives it the correct dtype
 
     X = pd.get_dummies(X, drop_first=True)
 
