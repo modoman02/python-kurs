@@ -1,8 +1,15 @@
-# Adding all Libaries
+# visualization.py
+
+"""
+Visualization module for the Mental Health in Tech Industry Analysis Project.
+
+Generates plots to illustrate relationships and distributions in the dataset.
+"""
+
+import os
 import matplotlib.pyplot as plt
 import seaborn as sns
 import pandas as pd
-import os
 
 # Function to Visualize the Gender Distribution
 def plot_gender_distribution(df: pd.DataFrame):
@@ -41,7 +48,14 @@ def plot_treatment_vs_family_history(df: pd.DataFrame):
 
     # Plot
     plt.figure(figsize=(8, 6))
-    sns.barplot(x="family_history", y="treatment_rate", hue="family_history", data=treatment_rate, palette="magma", legend=False)
+    sns.barplot(
+        x="family_history",
+        y="treatment_rate",
+        hue="family_history",
+        data=treatment_rate,
+        palette="magma",
+        legend=False
+    )    
     plt.title("Percentage of People Seeking Treatment by Family History")
     plt.xlabel("Family History of Mental Illness")
     plt.ylabel("Percentage Seeking Treatment (%)")
@@ -76,12 +90,44 @@ def plot_age_distribution(df: pd.DataFrame):
         df (pd.DataFrame): The cleaned DataFrame.
     """
     plt.figure(figsize=(10, 7))
-    sns.histplot(df, x="age", hue="gender", bins=20, kde=True, palette="Set2")
+    sns.histplot(df, x="age", hue="gender", bins=20, kde=True, palette="plasma")
     plt.title("Age Distribution of Respondents")
     plt.xlabel("Age")
     plt.ylabel("Count")
     plt.tight_layout()
     plt.savefig("plots/age_distribution.png")
+    plt.close()
+
+def plot_treatment_family_history_distribution(df: pd.DataFrame):
+    """
+    Plots the distribution of treatment seeking behavior based on family history.
+
+    Args:
+        df (pd.DataFrame): The cleaned DataFrame.
+    """
+    plt.figure(figsize=(10, 7))
+    sns.countplot(x="family_history", hue="treatment", data=df, palette="viridis")
+    plt.title("Treatment Seeking Behavior by Family History")
+    plt.xlabel("Family History of Mental Illness")
+    plt.ylabel("Count")
+    plt.tight_layout()
+    plt.savefig("plots/treatment_family_history_distribution.png")
+    plt.close()
+
+def plot_treatment_work_interfere_distribution(df: pd.DataFrame):
+    """
+    Plots the distribution of treatment seeking behavior based on work interference.
+
+    Args:
+        df (pd.DataFrame): The cleaned DataFrame.
+    """
+    plt.figure(figsize=(10, 7))
+    sns.countplot(x="work_interfere", hue="treatment", data=df, palette="magma")
+    plt.title("Treatment Seeking Behavior by Work Interference")
+    plt.xlabel("Work Interference")
+    plt.ylabel("Count")
+    plt.tight_layout()
+    plt.savefig("plots/treatment_work_interfere_distribution.png")
     plt.close()
 
 #"link" to main.py
@@ -96,3 +142,5 @@ if __name__ == '__main__':
     plot_treatment_vs_family_history(cleaned_df)
     plot_work_interfere_distribution(cleaned_df)
     plot_age_distribution(cleaned_df)
+    plot_treatment_family_history_distribution(cleaned_df)
+    plot_treatment_work_interfere_distribution(cleaned_df)

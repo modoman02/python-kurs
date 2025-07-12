@@ -1,3 +1,12 @@
+# machine_learning.py
+
+"""
+Machine learning analysis module.
+
+Performs a logistic regression to predict mental health
+treatment seeking behavior based on several features.
+"""
+
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
@@ -16,8 +25,6 @@ def perform_logistic_regression(df: pd.DataFrame):
     """
     print("\n--- Logistic Regression Analysis ---")
 
-    # Select features and target variable. Features to be defined below.
-    # Target: 'treatment' (Yes/No)
    
     features = [
         'age', 'gender', 'self_employed', 'family_history', 'remote_work',
@@ -29,24 +36,19 @@ def perform_logistic_regression(df: pd.DataFrame):
     ]
     target = 'treatment'
 
-    # Line Drops the Rows where the Target is NAN (Should imo already be handled by data cleaning, but as a safeguard)
+    # Line Drops the Rows where the Target is NAN
     df.dropna(subset=[target], inplace=True)
 
     # This ensures that categorical features get encoded and that we use dummies for one-hot encoding
     X = df[features].copy()
     y = df[target]
     
-    #Converting of dichotom variables to int (0 or 1) for consistency
+    # Converting of dichotom variables to int (0 or 1) for consistency
     bool_cols = X.select_dtypes(include='bool').columns
-    # X[bool_cols] = X[bool_cols].astype(int) # Rises a warning: Setting an item of incompatible dtype is deprecated and will raise in a future error of pandas.
-    for col in bool_cols: X[col] = X[col].astype(int)  # This replaces the whole series, so pandas gives it the correct dtype
+    # X[bool_cols] = X[bool_cols].astype(int) 
+    for col in bool_cols: X[col] = X[col].astype(int)
 
     X = pd.get_dummies(X, drop_first=True)
-
-    #Aligns the columns after the one hot encoding to ensure consistent feature sets
-    #This is important if some categories are missing in train / test splits
-    # For Simplicity lets assume the categories are present after get_dummies
-    # Probably handled differently in real world scenario
 
     # Split the data
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
@@ -74,7 +76,6 @@ def perform_logistic_regression(df: pd.DataFrame):
 
 
 if __name__ == '__main__':
-    # this would be an example usage (this requires data_loader.py)
     from loader.data_loader import load_data
     from loader.data_cleaner import clean_data
 

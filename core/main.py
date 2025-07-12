@@ -1,8 +1,21 @@
+# main.py
+
+"""
+Main execution script for the Mental Health in Tech Industry Analysis Project.
+
+This script:
+- Loads and cleans the dataset
+- Performs descriptive analyses and statistical tests
+- Runs a logistic regression model
+- Generates and saves visualizations
+"""
+
 # Libraries
 import os
 import sys
 
-# Add the app directory to the Python path - Again this is in Need of Review for Hardcoding Purposes
+# Add the app directory to the Python path
+# Note: This hardcoded path may require adjustment in other environments
 sys.path.append(os.path.join(os.path.dirname(__file__), "app"))
 
 from loader.data_loader import load_data
@@ -13,14 +26,16 @@ from core.visualization import (
     plot_gender_distribution,
     plot_treatment_vs_family_history,
     plot_work_interfere_distribution,
-    plot_age_distribution
+    plot_age_distribution,
+    plot_treatment_family_history_distribution,
+    plot_treatment_work_interfere_distribution
 )
 
 def main():
     print("Starting Mental Health in Tech Industry Analysis Project...")
 
     # 1. Load and Clean Data
-    print("\nloader and cleaning data...")
+    print("\nLoading and cleaning data...")
     raw_df = load_data()
     cleaned_df = clean_data(raw_df.copy())
     print("Data loader and cleaning complete.")
@@ -47,9 +62,13 @@ def main():
     plot_treatment_vs_family_history(cleaned_df)
     plot_work_interfere_distribution(cleaned_df)
     plot_age_distribution(cleaned_df)
+    plot_treatment_family_history_distribution(cleaned_df)
+    plot_treatment_work_interfere_distribution(cleaned_df)
     print("Visualizations generated and saved in the \'plots/\' directory.")
 
     print("\nMental Health in Tech Industry Analysis Project Finished.")
 
 if __name__ == "__main__":
     main()
+
+

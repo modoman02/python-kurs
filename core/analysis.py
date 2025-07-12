@@ -1,5 +1,10 @@
-#Main analysis field. I will admit this does not have the most complex statistical analysis but as this is a course in a language im not familiar with i hope this will suffice
-#I would sort it in a Bachelor Statistics Course with some basic descriptive statistical analysis. 
+"""
+Main analysis module.
+
+Performs basic descriptive statistics and chi-squared tests
+for categorical variables on the dataset.
+"""
+
 import pandas as pd
 from scipy.stats import chi2_contingency
 
@@ -50,11 +55,15 @@ def perform_chi_squared_test(df: pd.DataFrame, col1: str, col2: str):
     print(f"P-value: {p_value:.3f}")
     print(f"Degrees of Freedom: {dof}")
 
-    # I aim to give an automated statistical information about the hypothesis test here. I hope this works. 
-    if p_value < 0.05: # type: ignore
-        print(f"Conclusion: There is a significant association between {col1} and {col2} (p < 0.05).")
+    if p_value < 0.05:
+        print(
+            f"Conclusion: There is a significant association "
+            f" between {col1} and {col2} (p < 0.05)."
+        )
     else:
-        print(f"Conclusion: There is no significant association between {col1} and {col2} (p >= 0.05).")
+        print(f"Conclusion: There is no significant association "
+              f"between {col1} and {col2} (p >= 0.05)."
+            )
 
 if __name__ == "__main__":
     # Example usage
