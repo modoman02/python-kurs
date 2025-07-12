@@ -98,22 +98,6 @@ def plot_age_distribution(df: pd.DataFrame):
     plt.savefig("plots/age_distribution.png")
     plt.close()
 
-def plot_treatment_family_history_distribution(df: pd.DataFrame):
-    """
-    Plots the distribution of treatment seeking behavior based on family history.
-
-    Args:
-        df (pd.DataFrame): The cleaned DataFrame.
-    """
-    plt.figure(figsize=(10, 7))
-    sns.countplot(x="family_history", hue="treatment", data=df, palette="viridis")
-    plt.title("Treatment Seeking Behavior by Family History")
-    plt.xlabel("Family History of Mental Illness")
-    plt.ylabel("Count")
-    plt.tight_layout()
-    plt.savefig("plots/treatment_family_history_distribution.png")
-    plt.close()
-
 def plot_treatment_work_interfere_distribution(df: pd.DataFrame):
     """
     Plots the distribution of treatment seeking behavior based on work interference.
@@ -142,5 +126,4 @@ if __name__ == '__main__':
     plot_treatment_vs_family_history(cleaned_df)
     plot_work_interfere_distribution(cleaned_df)
     plot_age_distribution(cleaned_df)
-    plot_treatment_family_history_distribution(cleaned_df)
     plot_treatment_work_interfere_distribution(cleaned_df)
