@@ -76,7 +76,7 @@ def plot_age_distribution(df: pd.DataFrame):
         df (pd.DataFrame): The cleaned DataFrame.
     """
     plt.figure(figsize=(10, 7))
-    sns.histplot(df, x="age", hue="gender", bins=20, kde=True, palette="plasma")
+    sns.histplot(df, x="age", hue="gender", bins=20, kde=True, palette="Set2")
     plt.title("Age Distribution of Respondents")
     plt.xlabel("Age")
     plt.ylabel("Count")
