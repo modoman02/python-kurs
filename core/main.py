@@ -27,8 +27,9 @@ from core.visualization import (
     plot_treatment_vs_family_history,
     plot_work_interfere_distribution,
     plot_age_distribution,
-    plot_treatment_work_interfere_distribution
+    plot_treatment_work_interfere_distribution,
 )
+
 
 def main():
     print("Starting Mental Health in Tech Industry Analysis Project...")
@@ -51,7 +52,7 @@ def main():
 
     # 3. Perform Machine Learning Analysis (Logistic Regression)
     print("\nPerforming machine learning analysis (Logistic Regression)...")
-    perform_logistic_regression(cleaned_df.copy()) # Pass a copy to avoid modifying original df
+    perform_logistic_regression(cleaned_df.copy())
     print("Machine learning analysis complete.")
 
     # 4. Generate Visualizations
@@ -62,11 +63,36 @@ def main():
     plot_work_interfere_distribution(cleaned_df)
     plot_age_distribution(cleaned_df)
     plot_treatment_work_interfere_distribution(cleaned_df)
-    print("Visualizations generated and saved in the \'plots/\' directory.")
+    print("Visualizations generated and saved in the 'plots/' directory.")
 
     print("\nMental Health in Tech Industry Analysis Project Finished.")
 
+
 if __name__ == "__main__":
+    os.makedirs("results", exist_ok=True)
+
+    class Tee:
+        """
+        Redirects all console output to both terminal and a file.
+        """
+        def __init__(self, filename):
+            self.file = open(filename, "w", encoding="utf-8")
+            self.stdout = sys.stdout
+
+        def write(self, data):
+            self.file.write(data)
+            self.stdout.write(data)
+
+        def flush(self):
+            self.file.flush()
+            self.stdout.flush()
+
+        def close(self):
+            self.file.close()
+
+    tee = Tee("results/analysis_results.txt")
+    sys.stdout = tee
+
     main()
 
-
+    sys.stdout.file.close()

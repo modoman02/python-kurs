@@ -1,0 +1,112 @@
+Starting Mental Health in Tech Industry Analysis Project...
+
+Loading and cleaning data...
+Loading dataset from data/survey.csv...
+>>> Dataset loaded successfully
+Data loader and cleaning complete.
+
+Performing descriptive analysis and statistical tests...
+
+--- Descriptive Statistics ---
+
+Age Distribution:
+count    1251.000000
+mean       32.076739
+std         7.288272
+min        18.000000
+25%        27.000000
+50%        31.000000
+75%        36.000000
+max        72.000000
+Name: age, dtype: float64
+
+Gender Distribution:
+gender
+Male      0.790568
+Female    0.200639
+Other     0.008793
+Name: proportion, dtype: float64
+
+Treatment Seeking Behavior:
+treatment
+Yes    0.505196
+No     0.494804
+Name: proportion, dtype: float64
+
+Work Interference due to Mental Health:
+work_interfere
+Sometimes     0.370903
+Don't know    0.209432
+Never         0.169464
+Rarely        0.138289
+Often         0.111910
+Name: proportion, dtype: float64
+
+Company Size Distribution:
+no_employees
+6-25              0.231015
+26-100            0.230216
+More than 1000    0.224620
+100-500           0.139888
+1-5               0.126299
+500-1000          0.047962
+Name: proportion, dtype: float64
+
+--- Chi-squared Test: treatment vs family_history ---
+Contingency Table:
+family_history   No  Yes
+treatment               
+No              492  127
+Yes             270  362
+Chi-squared Statistic: 175.96
+P-value: 0.000
+Degrees of Freedom: 1
+Conclusion: There is a significant association  between treatment and family_history (p < 0.05).
+
+--- Chi-squared Test: treatment vs gender ---
+Contingency Table:
+gender     Female  Male  Other
+treatment                     
+No             78   539      2
+Yes           173   450      9
+Chi-squared Statistic: 48.29
+P-value: 0.000
+Degrees of Freedom: 2
+Conclusion: There is a significant association  between treatment and gender (p < 0.05).
+
+--- Chi-squared Test: work_interfere vs treatment ---
+Contingency Table:
+treatment        No  Yes
+work_interfere          
+Don't know      258    4
+Never           182   30
+Often            21  119
+Rarely           51  122
+Sometimes       107  357
+Chi-squared Statistic: 587.59
+P-value: 0.000
+Degrees of Freedom: 4
+Conclusion: There is a significant association  between work_interfere and treatment (p < 0.05).
+Descriptive analysis and statistical tests complete.
+
+Performing machine learning analysis (Logistic Regression)...
+
+--- Logistic Regression Analysis ---
+Accuracy: 0.71
+
+Classification Report:
+              precision    recall  f1-score   support
+
+          No       0.67      0.75      0.71       176
+         Yes       0.76      0.68      0.72       200
+
+    accuracy                           0.71       376
+   macro avg       0.71      0.72      0.71       376
+weighted avg       0.72      0.71      0.71       376
+
+Machine learning analysis complete.
+
+Generating visualizations...
+Visualizations generated and saved in the 'plots/' directory.
+
+Mental Health in Tech Industry Analysis Project Finished.
