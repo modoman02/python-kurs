@@ -23,9 +23,8 @@ from loader.data_cleaner import clean_data
 from core.analysis import perform_descriptive_analysis, perform_chi_squared_test
 from core.machine_learning import perform_logistic_regression
 from core.visualization import (
-    plot_gender_distribution,
+    plot_categorical_distribution,
     plot_treatment_vs_family_history,
-    plot_work_interfere_distribution,
     plot_age_distribution,
     plot_treatment_work_interfere_distribution,
 )
@@ -58,9 +57,9 @@ def main():
     # 4. Generate Visualizations
     print("\nGenerating visualizations...")
     os.makedirs("plots", exist_ok=True)
-    plot_gender_distribution(cleaned_df)
+    plot_categorical_distribution(cleaned_df, 'gender')
+    plot_categorical_distribution(cleaned_df, 'work_interfere')
     plot_treatment_vs_family_history(cleaned_df)
-    plot_work_interfere_distribution(cleaned_df)
     plot_age_distribution(cleaned_df)
     plot_treatment_work_interfere_distribution(cleaned_df)
     print("Visualizations generated and saved in the 'plots/' directory.")

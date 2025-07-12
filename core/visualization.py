@@ -11,22 +11,42 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import pandas as pd
 
-# Function to Visualize the Gender Distribution
-def plot_gender_distribution(df: pd.DataFrame):
+# Creates a Categorical Value countplot visualization
+def plot_categorical_distribution(
+    df: pd.DataFrame,
+    var: str,
+    palette: str = "viridis",
+    filename: str | None = None,
+    title: str | None = None,
+    xlabel: str | None = None,
+    ylabel: str = "Count"
+):
     """
-    Plots the distribution of gender in the dataset.
+    Plots the distribution of a categroical variable in the dataset.
 
     Args:
         df (pd.DataFrame): The cleaned DataFrame.
+        var (str): The column name to plot.
+        palette (str): The color palette to use (default: "viridis").
+        filename (str): File name to save the plot (default: '{var}_distribution.png').
+        title (str): Plot title (default: 'Distribution of {var}').
+        xlabel (str): Label for x-axis (default: the column name).
+        ylabel (str): Label for y-axis (default: "Count").
     """
-    plt.figure(figsize=(8, 6))
-    sns.countplot(x="gender", hue="gender", data=df, palette="viridis", legend=False)
-    plt.title("Distribution of Gender")
-    plt.xlabel("Gender")
-    plt.ylabel("Count")
+    
+    var = var.replace(' ', '_').lower()
+    plt.figure(figsize=(10, 7))
+    sns.countplot(x=var, hue=var, data=df, palette=palette, legend=False)
+
+    pretty_var = var.replace('_', ' ').title()
+    plt.title(title or f"Distribution of {pretty_var}")
+    plt.xlabel(xlabel or pretty_var)
+    plt.ylabel(ylabel)
+    
+    safe_filename = (filename or f"{var}_distribution").replace(" ", "_").lower()
     plt.tight_layout()
     os.makedirs("plots", exist_ok=True)
-    plt.savefig("plots/gender_distribution.png")
+    plt.savefig(f"plots/{safe_filename}.png")
     plt.close()
 
 # Function to visualize Treatment vs Family History
@@ -62,23 +82,6 @@ def plot_treatment_vs_family_history(df: pd.DataFrame):
     plt.ylim(0, 100)
     plt.tight_layout()
     plt.savefig("plots/treatment_vs_family_history.png")
-    plt.close()
-
-#Function to visualize Work Interfere Distribution
-def plot_work_interfere_distribution(df: pd.DataFrame):
-    """
-    Plots the distribution of how mental health interferes with work.
-
-    Args:
-        df (pd.DataFrame): The cleaned DataFrame.
-    """
-    plt.figure(figsize=(10, 7))
-    sns.countplot(x="work_interfere", hue="work_interfere", data=df, palette="cividis", legend=False)
-    plt.title("How Mental Health Interferes with Work")
-    plt.xlabel("Work Interference")
-    plt.ylabel("Count")
-    plt.tight_layout()
-    plt.savefig("plots/work_interfere_distribution.png")
     plt.close()
 
 #Function to visualize Age Distribution
@@ -122,8 +125,8 @@ if __name__ == '__main__':
     raw_df = load_data()
     cleaned_df = clean_data(raw_df.copy())
 
-    plot_gender_distribution(cleaned_df)
+    plot_categorical_distribution(cleaned_df, 'gender')
+    plot_categorical_distribution(cleaned_df, 'work_interfere')
     plot_treatment_vs_family_history(cleaned_df)
-    plot_work_interfere_distribution(cleaned_df)
     plot_age_distribution(cleaned_df)
     plot_treatment_work_interfere_distribution(cleaned_df)
