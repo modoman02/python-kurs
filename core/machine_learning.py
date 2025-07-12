@@ -11,11 +11,14 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report
-from sklearn.preprocessing import LabelEncoder
+
+# Import plotting function
+from core.result_visualizations import plot_logistic_regression_coefficients
+
 
 def perform_logistic_regression(df: pd.DataFrame):
     """
-    Performs logistic regression to predict mental health treatment seeking behavior.
+    Perform logistic regression to predict mental health treatment seeking behavior.
 
     Args:
         df (pd.DataFrame): The cleaned DataFrame.
@@ -25,7 +28,6 @@ def perform_logistic_regression(df: pd.DataFrame):
     """
     print("\n--- Logistic Regression Analysis ---")
 
-   
     features = [
         'age', 'gender', 'self_employed', 'family_history', 'remote_work',
         'tech_company', 'benefits', 'care_options', 'wellness_program',
@@ -36,25 +38,28 @@ def perform_logistic_regression(df: pd.DataFrame):
     ]
     target = 'treatment'
 
-    # Line Drops the Rows where the Target is NAN
+    # Drop rows where the target is NaN
     df.dropna(subset=[target], inplace=True)
 
-    # This ensures that categorical features get encoded and that we use dummies for one-hot encoding
     X = df[features].copy()
     y = df[target]
-    
-    # Converting of dichotom variables to int (0 or 1) for consistency
+
+    # Convert boolean columns to int (0 or 1)
     bool_cols = X.select_dtypes(include='bool').columns
-    # X[bool_cols] = X[bool_cols].astype(int) 
-    for col in bool_cols: X[col] = X[col].astype(int)
+    for col in bool_cols:
+        X[col] = X[col].astype(int)
 
     X = pd.get_dummies(X, drop_first=True)
 
     # Split the data
-    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.3, random_state=42
+    )
 
-    # Init and train Logistic Regression Model
-    model = LogisticRegression(max_iter=1000, solver='liblinear', random_state=42) # Increased max_iter
+    # Initialize and train Logistic Regression model
+    model = LogisticRegression(
+        max_iter=1000, solver='liblinear', random_state=42
+    )
     model.fit(X_train, y_train)
 
     # Predictions
@@ -64,15 +69,8 @@ def perform_logistic_regression(df: pd.DataFrame):
     print("\nClassification Report:")
     print(classification_report(y_test, y_pred))
 
-    ## Optional: This calculates the Feature importance (for interpretation)
-    # Coefficients of the logistic regression model
-    # Note: Interpretation of coefficients for one-hot encoded features can be quiet complex
-    # print("\nFeature Coefficients:")
-    # feature_coefficients = pd.DataFrame({
-    #     \'Feature\': X_train.columns,
-    #     \'Coefficient\': model.coef_[0]
-    # }).sort_values(by=\'Coefficient\', ascending=False)
-    # print(feature_coefficients.head())
+    # Plot logistic regression coefficients
+    plot_logistic_regression_coefficients(model, X_train.columns)
 
 
 if __name__ == '__main__':

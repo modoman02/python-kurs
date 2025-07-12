@@ -8,9 +8,10 @@ for categorical variables on the dataset.
 import pandas as pd
 from scipy.stats import chi2_contingency
 
+
 def perform_descriptive_analysis(df: pd.DataFrame):
     """
-    As mentioned beforhand this Script Performs descriptive statistical analysis on the dataset.
+    Perform descriptive statistical analysis on the dataset.
 
     Args:
         df (pd.DataFrame): The cleaned DataFrame.
@@ -34,9 +35,10 @@ def perform_descriptive_analysis(df: pd.DataFrame):
     print("\nCompany Size Distribution:")
     print(df["no_employees"].value_counts(normalize=True))
 
+
 def perform_chi_squared_test(df: pd.DataFrame, col1: str, col2: str):
     """
-    This part aims to perform a Chi-squared test of independence between two categorical variables.
+    Perform a Chi-squared test of independence between two categorical variables.
 
     Args:
         df (pd.DataFrame): The DataFrame.
@@ -58,18 +60,20 @@ def perform_chi_squared_test(df: pd.DataFrame, col1: str, col2: str):
     if p_value < 0.05:
         print(
             f"Conclusion: There is a significant association "
-            f" between {col1} and {col2} (p < 0.05)."
+            f"between {col1} and {col2} (p < 0.05)."
         )
     else:
-        print(f"Conclusion: There is no significant association "
-              f"between {col1} and {col2} (p >= 0.05)."
-            )
+        print(
+            f"Conclusion: There is no significant association "
+            f"between {col1} and {col2} (p >= 0.05)."
+        )
+
 
 if __name__ == "__main__":
     # Example usage
     import os
     import sys
-    sys.path.append(os.path.join(os.path.dirname(__file__), ".", ".")) # Add app directory to path
+    sys.path.append(os.path.join(os.path.dirname(__file__), ".", "."))  # Add app directory to path
     from loader.data_loader import load_data
     from loader.data_cleaner import clean_data
 
@@ -82,5 +86,3 @@ if __name__ == "__main__":
     perform_chi_squared_test(cleaned_df, "treatment", "family_history")
     perform_chi_squared_test(cleaned_df, "treatment", "gender")
     perform_chi_squared_test(cleaned_df, "work_interfere", "treatment")
-
-

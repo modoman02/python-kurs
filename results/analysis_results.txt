@@ -61,7 +61,7 @@ Yes             270  362
 Chi-squared Statistic: 175.96
 P-value: 0.000
 Degrees of Freedom: 1
-Conclusion: There is a significant association  between treatment and family_history (p < 0.05).
+Conclusion: There is a significant association between treatment and family_history (p < 0.05).
 
 --- Chi-squared Test: treatment vs gender ---
 Contingency Table:
@@ -72,7 +72,7 @@ Yes           173   450      9
 Chi-squared Statistic: 48.29
 P-value: 0.000
 Degrees of Freedom: 2
-Conclusion: There is a significant association  between treatment and gender (p < 0.05).
+Conclusion: There is a significant association between treatment and gender (p < 0.05).
 
 --- Chi-squared Test: work_interfere vs treatment ---
 Contingency Table:
@@ -86,7 +86,7 @@ Sometimes       107  357
 Chi-squared Statistic: 587.59
 P-value: 0.000
 Degrees of Freedom: 4
-Conclusion: There is a significant association  between work_interfere and treatment (p < 0.05).
+Conclusion: There is a significant association between work_interfere and treatment (p < 0.05).
 Descriptive analysis and statistical tests complete.
 
 Performing machine learning analysis (Logistic Regression)...
