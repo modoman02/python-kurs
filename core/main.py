@@ -27,7 +27,6 @@ from core.visualization import (
     plot_treatment_vs_family_history,
     plot_work_interfere_distribution,
     plot_age_distribution,
-    plot_treatment_family_history_distribution,
     plot_treatment_work_interfere_distribution
 )
 
@@ -62,7 +61,6 @@ def main():
     plot_treatment_vs_family_history(cleaned_df)
     plot_work_interfere_distribution(cleaned_df)
     plot_age_distribution(cleaned_df)
-    plot_treatment_family_history_distribution(cleaned_df)
     plot_treatment_work_interfere_distribution(cleaned_df)
     print("Visualizations generated and saved in the \'plots/\' directory.")
 
