@@ -10,15 +10,16 @@ import os
 import matplotlib.pyplot as plt
 import seaborn as sns
 import pandas as pd
+from typing import Optional
 
 # Creates a Categorical Value countplot visualization
 def plot_categorical_distribution(
     df: pd.DataFrame,
     var: str,
     palette: str = "viridis",
-    filename: str | None = None,
-    title: str | None = None,
-    xlabel: str | None = None,
+    filename: Optional[str] = None,
+    title: Optional[str] = None,
+    xlabel: Optional[str] = None,
     ylabel: str = "Count"
 ):
     """
