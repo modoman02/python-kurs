@@ -66,7 +66,7 @@ def plot_categorical_distribution(
 # Creates a relative barplot of boolean values per group
 def plot_relative_distribution(
     df: pd.DataFrame,
-    grouping_var: str,
+    bool_grouping: str,
     out_var: str,
     title: Optional[str] = None,
     xlabel: Optional[str] = None,
@@ -79,20 +79,20 @@ def plot_relative_distribution(
 
     Args:
         df (pd.DataFrame): The cleaned DataFrame.
-        grouping_var (str): Name of the column to group by (Independant Variable: x).
+        bool_grouping (str): Name of the column to group by (Independant Variable: x).
         out_var (str): Name of the binary outcome column (Dependant Variable: y).
         palette (str): The color palette to use (default: "magma").
-        filename (str): File name to save the plot (default: "{out_var}_vs_{grouping_var}_distribution.png").
+        filename (str): File name to save the plot (default: "{out_var}_vs_{bool_grouping}_distribution.png").
         title (str): Plot title (default: "Percentage of {Dep_var} by {Ind_var}").
         xlabel (str): Label for x-axis (default: the grouping variable name).
         ylabel (str): Label for y-axis (default: "Yes-{Outcome_var} Percentage (%)").
     """
-    grouping_var = grouping_var.replace(' ', '_').lower()
+    bool_grouping = bool_grouping.replace(' ', '_').lower()
     out_var = out_var.replace(' ', '_').lower()
     # Calculate the positive ("Yes") rate by grouping variable (Group_Yes/Group_Total)
     yes_rate = (
-        df[df[out_var] == "Yes"].groupby(grouping_var).size() 
-        / df.groupby(grouping_var).size()
+        df[df[out_var] == "Yes"].groupby(bool_grouping).size() 
+        / df.groupby(bool_grouping).size()
         ).reset_index(name="group_rate")
 
     yes_rate["group_rate"] *= 100 # Convert numeric data to percentage
@@ -100,23 +100,23 @@ def plot_relative_distribution(
     # Plot construction
     plt.figure(figsize=(10, 7))
     sns.barplot(
-        x=grouping_var,
+        x=bool_grouping,
         y="group_rate",
-        hue=grouping_var,
+        hue=bool_grouping,
         data=yes_rate,
         palette=palette,
         legend=False
     )
 
     # Plot titles
-    pretty_x = grouping_var.replace('_', ' ').title()
+    pretty_x = bool_grouping.replace('_', ' ').title()
     pretty_y = out_var.replace('_', ' ').title()
     plt.title(title or f"Percentage of {pretty_y} by {pretty_x}")
     plt.xlabel(xlabel or pretty_x)
     plt.ylabel(ylabel or f'Yes-{pretty_y} Percentage (%)')
 
     # Plot-file saving
-    safe_filename = (filename or f"{out_var}_vs_{grouping_var}_distribution").replace(" ", "_").lower()
+    safe_filename = (filename or f"{out_var}_vs_{bool_grouping}_distribution").replace(" ", "_").lower()
     plt.tight_layout()
     os.makedirs("results", exist_ok=True)
     plt.savefig(f"results/{safe_filename}.png")
