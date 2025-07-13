@@ -102,7 +102,7 @@ plot_categorical_distribution(df, 'gender')
 # Countplot by hue:
 plot_categorical_distribution(df, 'work_interfere', hue='treatment')
 
-# Relative (“yes”‐rate) barplot:
+# Relative ("yes"‐rate) barplot:
 plot_relative_distribution(df, 'family_history', 'treatment')
 
 # Age histogram by gender:
