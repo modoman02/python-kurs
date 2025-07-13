@@ -1,6 +1,7 @@
 import os
 import glob
 import pandas as pd
+from typing import List, Union
 
 # Mapping of file extensions to pandas loader functions
 def load_file(filepath: str) -> pd.DataFrame:
@@ -18,7 +19,7 @@ def load_file(filepath: str) -> pd.DataFrame:
     return df
 
 # Loads datasets from the specified directory
-def search_files(filepath: str = './data') -> list[str]:
+def search_files(filepath: str = './data') -> List[str]:
     # Makes sure directory exists
     if not os.path.isdir(filepath):
         os.makedirs(filepath, exist_ok=True)
@@ -39,7 +40,7 @@ def search_files(filepath: str = './data') -> list[str]:
     
     return files
 
-def load_data(path: str = './data', selector: int | str = 0) -> pd.DataFrame:
+def load_data(path: str = './data', selector: Union[int, str] = 0) -> pd.DataFrame:
     """
     Loads a dataset found by search_file() using load_file() from the specified directory.
 
