@@ -10,6 +10,9 @@ def plot_logistic_regression_coefficients(model, feature_names) -> None:
     """
     Plot coefficients from a trained logistic regression model.
 
+    This plot shows how each feature increases or decreases
+    the likelihood of seeking mental health treatment.
+
     Args:
         model: Fitted logistic regression model.
         feature_names (list or Index): Names of the model's features.
@@ -27,7 +30,10 @@ def plot_logistic_regression_coefficients(model, feature_names) -> None:
         y='Feature',
         palette='coolwarm'
     )
-    plt.title("Logistic Regression Coefficients")
+    plt.title(
+        "Logistic Regression Coefficients:\n"
+        "Impact on Probability of Seeking Mental Health Treatment"
+    )
     plt.tight_layout()
 
     os.makedirs("results", exist_ok=True)
