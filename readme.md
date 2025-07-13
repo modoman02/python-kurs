@@ -1,5 +1,4 @@
 # Mental Health in Tech Industry Analysis Project
-
 ## Overview
 
 We could place a brief description of the project’s goal, dataset, and key analyses (descriptive statistics, chi-squared tests, logistic regression, visualizations). Or just drop this part off.
@@ -15,8 +14,9 @@ We could place a brief description of the project’s goal, dataset, and key ana
 │   └── standardGender.py
 ├── core/                  # Analysis, machine learning, and visualization modules
 │   ├── analysis.py
+│   ├── logistic_visualization.py
 │   ├── machine_learning.py
-│   └── result_visualizations.py
+│   └── visualization.py
 └── main.py                # Entry point for full pipeline running
 ```
 
@@ -31,7 +31,6 @@ We could place a brief description of the project’s goal, dataset, and key ana
 2. Add your dataset files into `data/` (supported formats: CSV, JSON, Excel).
 
 ## Usage
-
 ### Command-Line Tool (main.py)
 
 Run the full pipeline with:
@@ -47,6 +46,7 @@ This will:
 3. Train a logistic regression model
 4. Generate and save visualizations in `results/`
 5. Log console output to `results/analysis_results.txt`
+
 
 ### Python Functions
 
@@ -80,17 +80,9 @@ perform_descriptive_analysis(df)
 perform_chi_squared_test(df, 'treatment', 'family_history')
 ```
 
-#### Machine Learning
+#### Descriptive Statistic Visualizations
 
 ```python
-from core.machine_learning import perform_logistic_regression
-perform_logistic_regression(df)
-```
-
-#### Visualizations
-
-```python
-from core.result_visualizations import plot_logistic_regression_coefficients
 from core.visualization import (
     plot_categorical_distribution,
     plot_relative_distribution,
@@ -131,6 +123,14 @@ plot_age_distribution(df)
    * `filename: str | None = None,` Saving file name (default: "{out_var}\_vs_{bool_grouping}_distribution.png").
    * `palette: str = "magma"` Color palette (default: "magma").
    </dl><code>) -> None<code>
+
+#### Machine Learning
+
+```python
+from core.machine_learning import perform_logistic_regression
+perform_logistic_regression(df)
+```
+
 
 ### Python Modules
 
@@ -187,8 +187,8 @@ On execution, it prints:<dl></dl>
 
 Running it executes several plotting functions that each write a PNG into `results/`. No console outputs
 
-### TL;DR Functions
 
+### TL;DR Functions
 #### Data Loading
 
 ```python
@@ -217,22 +217,10 @@ perform_descriptive_analysis(df)
 perform_chi_squared_test(df, 'treatment', 'family_history')
 ```
 
-#### Machine Learning
+#### Descriptive Analysys Visualizations
 
 ```python
-from core.machine_learning import perform_logistic_regression
-perform_logistic_regression(df)
-```
-
-#### Visualizations
-
-```python
-from core.result_visualizations import plot_logistic_regression_coefficients
-from core.visualization import (
-    plot_categorical_distribution,
-    plot_relative_distribution,
-    plot_age_distribution
-)
+from core.visualization import *
 
 # Simple countplot:
 plot_categorical_distribution(df, 'gender')
@@ -243,6 +231,14 @@ plot_relative_distribution(df, 'family_history', 'treatment')
 # Age histogram by gender:
 plot_age_distribution(df)
 ```
+
+#### Machine Learning
+
+```python
+from core.machine_learning import perform_logistic_regression
+perform_logistic_regression(df)
+```
+
 
 ## Reproducing Results
 

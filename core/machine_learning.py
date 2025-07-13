@@ -11,7 +11,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report
 
 # Import plotting function
-from core.result_visualizations import plot_logistic_regression_coefficients
+from core.logistic_visualization import plot_logistic_regression_coefficients
 
 
 def perform_logistic_regression(df: pd.DataFrame):
