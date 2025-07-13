@@ -187,6 +187,63 @@ On execution, it prints:<dl></dl>
 
 Running it executes several plotting functions that each write a PNG into `results/`. No console outputs
 
+### TL;DR Functions
+
+#### Data Loading
+
+```python
+from loader.data_loader import load_data
+
+# Load the first supported file in ./data
+raw = load_data(path='./data', selector=0) # == load_data()
+
+# Or load by exact filename
+raw = load_data(path='./data', selector='survey.csv')
+
+```
+
+#### Data Cleaning
+
+```python
+from loader.data_cleaner import clean_data
+df = clean_data(raw.copy())
+```
+
+#### Descriptive Analysis
+
+```python
+from core.analysis import perform_descriptive_analysis, perform_chi_squared_test
+perform_descriptive_analysis(df)
+perform_chi_squared_test(df, 'treatment', 'family_history')
+```
+
+#### Machine Learning
+
+```python
+from core.machine_learning import perform_logistic_regression
+perform_logistic_regression(df)
+```
+
+#### Visualizations
+
+```python
+from core.result_visualizations import plot_logistic_regression_coefficients
+from core.visualization import (
+    plot_categorical_distribution,
+    plot_relative_distribution,
+    plot_age_distribution
+)
+
+# Simple countplot:
+plot_categorical_distribution(df, 'gender')
+
+# Relative ("yes"‐rate) barplot:
+plot_relative_distribution(df, 'family_history', 'treatment')
+
+# Age histogram by gender:
+plot_age_distribution(df)
+```
+
 ## Reproducing Results
 
 1. Ensure data files are in `data/`.
@@ -201,4 +258,5 @@ Running it executes several plotting functions that each write a PNG into `resul
 ## Troubleshooting
 
 - If `data/` is empty, the loader will create it and prompt you to add files.
+
 \# Not sure what else to add here, we can remove it
