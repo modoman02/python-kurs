@@ -1,7 +1,8 @@
 Starting Mental Health in Tech Industry Analysis Project...
 
 Loading and cleaning data...
-Data loader and cleaning complete.
+>>> survey.csv loaded successfully
+Data loading and cleaning complete.
 
 Performing descriptive analysis and statistical tests...
 

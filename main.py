@@ -36,7 +36,7 @@ def main():
     print("\nLoading and cleaning data...")
     raw_df = load_data()
     cleaned_df = clean_data(raw_df.copy())
-    print("Data loader and cleaning complete.")
+    print("Data loading and cleaning complete.")
 
     # 2. Perform the Basic Descriptive Analysis and Statistical Tests
     print("\nPerforming descriptive analysis and statistical tests...")

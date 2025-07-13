@@ -1,77 +1,95 @@
 import os
 import glob
 import pandas as pd
-from typing import Optional
 
 # Mapping of file extensions to pandas loader functions
 def load_file(filepath: str) -> pd.DataFrame:
     ext = os.path.splitext(filepath)[1].lower()
     if ext == '.csv':
-        return pd.read_csv(filepath)
-    elif ext in ('.json',):
-        return pd.read_json(filepath)
+        df = pd.read_csv(filepath)
+    elif ext == '.json':
+        df = pd.read_json(filepath)
     elif ext in ('.xlsx', '.xls'):
-        return pd.read_excel(filepath)
+        df = pd.read_excel(filepath)
     else:
         raise ValueError(f"Unsupported file extension: {ext}")
-
-
-def load_data(path: str = './data', patterns: Optional[list] = None) -> dict:
-    """
-    Loads datasets from the specified directory.
-
-    path (str): Directory to load from.
-    patterns (list): List of file extensions.
-                     If None, defaults to common formats.
-    return: Dict mapping filename to pandas DataFrame.
     
-    raises FileNotFoundError: If directory is empty (after creation) or no matching files found.
-    raises ValueError: If a file has an unsupported extension.
-    """
-    # Default to common dataset patterns
-    if patterns is None:
-        patterns = ['*.csv', '*.json', '*.xlsx', '*.xls']
+    print(f'>>> {os.path.basename(filepath)} loaded successfully')
+    return df
 
-    # Ensure directory exists
-    if not os.path.isdir(path):
-        os.makedirs(path, exist_ok=True)
+# Loads datasets from the specified directory
+def search_files(filepath: str = './data') -> list[str]:
+    # Makes sure directory exists
+    if not os.path.isdir(filepath):
+        os.makedirs(filepath, exist_ok=True)
         raise FileNotFoundError(
-            f"Directory '{path}' not found, so it was created. "
-            f"Please add your dataset files ({', '.join(patterns)}) and rerun."
+            f"Directory '{filepath}' not found. It is now created."
+            "Please add a file and retry."
         )
 
     # Collect matching files
+    patterns = ['*.csv', '*.json', '*.xlsx', '*.xls']
     files = []
     for pat in patterns:
-        files.extend(glob.glob(os.path.join(path, pat)))
+        files.extend(glob.glob(os.path.join(filepath, pat)))
+    files = sorted(files)
 
     if not files:
-        raise FileNotFoundError(
-            f"No files found in '{path}' matching file extensions: {patterns}."
-        )
+        raise FileNotFoundError(f"No data files found in '{filepath}'.")
+    
+    return files
 
-    # Load each file
-    data = {}
-    for filepath in files:
-        filename = os.path.basename(filepath)
+def load_data(path: str = './data', selector: int | str = 0) -> pd.DataFrame:
+    """
+    Loads a dataset found by search_file() using load_file() from the specified directory.
+
+    path (str): Directory to load from.
+    selector (int | str): If int, picks the file at that index (default: 0).
+                          If str, must exactly match one of the filenames
+                          (e.g. 'data.csv').
+
+    Raises:
+      FileNotFoundError: if the directory is missing or no matching files.
+      IndexError: if the integer is out of range.
+      ValueError: if the string does not match any file, or if multiple matches.
+    """
+
+    files = search_files(path)
+
+    # Select one file
+    if isinstance(selector, int):
         try:
-            df = load_file(filepath)
-        except Exception as e:
-            raise ValueError(f"Failed to load '{filename}': {e}")
-        data[filename] = df
+            filepath = files[selector]
+        except IndexError:
+            raise IndexError(
+                f"File index {selector} out of range."
+                f"Available files (0–{len(files)-1}): {[os.path.basename(f) for f in files]}"
+            ) # e.g. "Available files (0–2): ['a.csv', 'b.json', 'z.xlsx']"
+    elif isinstance(selector, str):
+        # Exact match against basenames
+        matches = [f for f in files if os.path.basename(f) == selector]
+        # for f in files:
+        #     if os.path.basename(f) == selector:
+        #         matches.append(f)
+        if not matches:
+            raise ValueError(
+                f"No file named '{selector}' in '{path}'."
+                f"Available: {[os.path.basename(f) for f in files]}"
+            ) # e.g. "Available: ['a.csv', 'b.json', 'z.xlsx']"
+        filepath = matches[0]
+    else:
+        raise TypeError(f"selector must be int or str, got {type(selector).__name__}")
 
-    # If only one dataset, return the DataFrame directly
-    if len(data) == 1:
-        return next(iter(data.values()))
-
-    return data
+    # Load & return
+    return load_file(filepath)
 
 
 if __name__ == '__main__':
     try:
-        datasets = load_data()
-        for name, df in datasets.items():
-            print(f"Loaded '{name}' with {len(df)} records.")
+        df = load_data()
+        files = search_files()
+        print(f"\nLoaded {len(df)} records.",
+              f"\nAvailable files ({len(files)}): {[os.path.basename(f) for f in files]}")
     except Exception as e:
         print(e)
         raise
