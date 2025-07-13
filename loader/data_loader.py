@@ -60,6 +60,10 @@ def load_data(path: str = './data', patterns: Optional[list] = None) -> dict:
             raise ValueError(f"Failed to load '{filename}': {e}")
         df[filename] = data
 
+    # If only one dataset, return the DataFrame directly
+    if len(df) == 1:
+        return next(iter(df.values()))
+
     return df
 
 
