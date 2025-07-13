@@ -1,5 +1,3 @@
-# visualization.py
-
 """
 Visualization module for the Mental Health in Tech Industry Analysis Project.
 

@@ -7,7 +7,7 @@ for categorical variables on the dataset.
 
 import pandas as pd
 from scipy.stats import chi2_contingency
-
+from typing import Tuple, Sequence, cast
 
 def perform_descriptive_analysis(df: pd.DataFrame):
     """
@@ -50,7 +50,10 @@ def perform_chi_squared_test(df: pd.DataFrame, col1: str, col2: str):
     """
     print(f"\n--- Chi-squared Test: {col1} vs {col2} ---")
     contingency_table = pd.crosstab(df[col1], df[col2])
-    chi2, p_value, dof, expected = chi2_contingency(contingency_table)
+    chi2, p_value, dof, expected = cast(
+        Tuple[float, float, int, Sequence[float]],
+        chi2_contingency(contingency_table)
+    )
 
     print(f"Contingency Table:\n{contingency_table}")
     print(f"Chi-squared Statistic: {chi2:.2f}")
