@@ -111,7 +111,9 @@ df = clean_data(raw.copy())
 
 ##### Gender Standardization
 
-**`standardGender.py`**: This specialized script focuses on standardizing the 'gender' column using regular expressions. The use of `re.IGNORECASE | re.VERBOSE` in regex compilation allows for flexible and readable pattern matching, accommodating various user inputs for gender. The `gender_grouping` function systematically categorizes entries into 'Female', 'Male', and 'Other', demonstrating a thoughtful approach to handling sensitive and diverse categorical data.
+**`standardGender.py`**: This specialized script focuses on standardizing the 'gender' column using regular expressions.
+
+The use of `re.IGNORECASE | re.VERBOSE` in regex compilation allows for flexible and readable pattern matching, accommodating various user inputs for gender. The `gender_grouping` function systematically categorizes entries into 'Female', 'Male', and 'Other', demonstrating a thoughtful approach to handling sensitive and diverse categorical data.
 
 ```python
 from loader.data_loader import load_data
@@ -128,7 +130,9 @@ This package contains the analytical and visualization components of the project
 
 ##### Descriptive Analysis
 
-**`analysis.py`**: This script performs descriptive statistical analysis and chi-squared tests. The `perform_descriptive_analysis` function provides a quick overview of key demographic and survey responses using `value_counts(normalize=True)` for proportions and `.describe()` for numerical summaries. The `perform_chi_squared_test` function is crucial for assessing associations between categorical variables, providing the chi-squared statistic, p-value, and degrees of freedom. The clear conclusion based on the p-value (< 0.05 for significance) reflects a sound understanding of statistical inference.
+**`analysis.py`**: This script performs descriptive statistical analysis and chi-squared tests. 
+
+The `perform_descriptive_analysis` function provides a quick overview of key demographic and survey responses using `value_counts(normalize=True)` for proportions and `.describe()` for numerical summaries. The `perform_chi_squared_test` function is crucial for assessing associations between categorical variables, providing the chi-squared statistic, p-value, and degrees of freedom. The clear conclusion based on the p-value (< 0.05 for significance) reflects a sound understanding of statistical inference.
 
 ```python
 from core.analysis import perform_descriptive_analysis, perform_chi_squared_test
@@ -138,7 +142,9 @@ perform_chi_squared_test(df, \'treatment\', \'family_history\')
 
 #### Descriptive Statistic Visualizations
 
-**`visualization.py`**: This module contains functions for generating various descriptive visualizations using `matplotlib` and `seaborn`. The functions are designed to be flexible with parameters for titles, labels, filenames, and color palettes, promoting reusability and customization. The use of `os.makedirs("results", exist_ok=True)` ensures that output directories exist before saving plots, preventing errors. The `plot_categorical_distribution` and `plot_relative_distribution` functions are particularly useful for understanding the distribution of categorical variables and the
+**`visualization.py`**: This module contains functions for generating various descriptive visualizations using `matplotlib` and `seaborn`. 
+
+The functions are designed to be flexible with parameters for titles, labels, filenames, and color palettes, promoting reusability and customization. The use of `os.makedirs("results", exist_ok=True)` ensures that output directories exist before saving plots, preventing errors. The `plot_categorical_distribution` and `plot_relative_distribution` functions are particularly useful for understanding the distribution of categorical variables and the
 
 Relationship between a boolean outcome and different groups, respectively. The `plot_age_distribution` provides insights into the age demographics of the survey respondents.
 
@@ -380,10 +386,6 @@ _All visualizations are saved in the `results/` directory._
 4.  Check `results/` for:
     *   `analysis_results.txt` (console log)
     *   PNG files of plots
-
-## Troubleshooting
-
--   If `data/` is empty, the loader will create it and prompt you to add files.
 
 ## Project Evolution
 
