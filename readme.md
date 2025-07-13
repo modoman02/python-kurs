@@ -98,7 +98,7 @@ Each script can be runned individually as a module. They automatically use the d
 
 #### Available script modules
 
-##### loader.data_loader
+* `loader.data_loader`
 
 When run as a module, it attempts to load all supported files in `./data/`, then prints one line per file in the form:
 
@@ -108,12 +108,42 @@ Loaded 'your_dataset.csv' with 1234 records.
 
 If the directory doesn’t exist it creates it and raises a `FileNotFoundError` asking you to add files. 
 
-##### loader.data_cleaner
-##### loader.standardGender
-##### core.analysis
-##### core.machine_learning
-##### core.result_visualizations
-##### core.visualization
+* `loader.data_cleaner`<dl></dl>
+It first prints the head of the raw DataFrame, then after cleaning shows:<dl></dl>
+
+   * The first few rows of the cleaned DataFrame
+   * DataFrame summary (`.info()`)
+   * Unique values in the standardized `gender` column
+   * Basic age‐distribution statistics
+   * All of these appear in the console to help you verify cleaning steps.
+
+* `loader.standardGender`
+   1. Prints a preview of the DataFrame with genders standardized to "Female", "Male", and "Other".
+   2. Lists all original entries grouped into each category, e.g.:
+
+```
+Elements in "Female" group:
+['Woman', 'F', 'Female']
+
+Elements in "Male" group:
+['M', 'Man', 'Guy']
+```
+
+* `core.analysis`<dl></dl>
+On execution, it prints:<dl></dl>
+
+   1. Descriptive Statistics section with age (`.describe()`), normalized value‐counts for gender, treatment, work interference, and company size
+   2. One or more **Chi‑squared** Test sections showing the contingency table, chi‑square statistic, p‑value, degrees of freedom, and a conclusion on significance.
+   Allows quickly assess of distributions and associations
+
+* `core.machine_learning`
+
+   * Accuracy on the test set (e.g. *Accuracy: 0.82*)
+   * A full classification report (precision/recall/F1 for each class)
+   * And it saves a bar‑plot of feature coefficients to `results/logistic_regression_coefficients.png`
+
+* `core.visualization`
+Running it executes several plotting functions that each write a PNG into `results/`. No console outputs
 
 ## Reproducing Results
 
