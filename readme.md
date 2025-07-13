@@ -350,10 +350,12 @@ _Note: The logistic regression model predicts the likelihood of an individual se
 The logistic regression model achieved an **accuracy of 0.71** on the test set. The classification report provides a more detailed breakdown:
 
 <div align="center">
+
 | Class | Precision | Recall | F1-Score | Support |
 | :---- | :-------- | :----- | :------- | :------ |
 | No    | 0.67      | 0.75   | 0.71     | 176     |
 | Yes   | 0.76      | 0.68   | 0.72     | 200     |
+
 </div>
 
 *   **Precision for 'Yes' (Treatment Sought)**: 0.76, meaning that when the model predicts an individual will seek treatment, it is correct 76% of the time.
