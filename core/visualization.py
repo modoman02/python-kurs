@@ -25,14 +25,14 @@ def plot_categorical_distribution(
     Plots the distribution of a categroical variable in the dataset.
 
     Args:
-        df (pd.DataFrame): The cleaned DataFrame.
+        df (pd.DataFrame): Standardized/Cleaned Data Frame
         var (str): The column name to plot.
         hue (str): Column name to split bars into other sub-groups (default: "var")
-        palette (str): The color palette to use (default: "viridis").
-        filename (str): File name to save the plot (default: "{var}_distribution.png").
         title (str): Plot title (default: "Distribution of {var}").
-        xlabel (str): Label for x-axis (default: the variable name).
-        ylabel (str): Label for y-axis (default: "Count").
+        xlabel (str): (default: the variable name).
+        ylabel (str): (default: "Count").
+        filename (str): Saving file name (default: "{var}_distribution.png").
+        palette (str): (default: "viridis").
     """
     
     # Plot construction
@@ -76,14 +76,14 @@ def plot_relative_distribution(
     Plots the relation of a boolean variable yes-rate across different groups.
 
     Args:
-        df (pd.DataFrame): The cleaned DataFrame.
+        df (pd.DataFrame): Standardized/Cleaned Data Frame
         bool_grouping (str): Name of the column to group by (Independant Variable: x).
         out_var (str): Name of the binary outcome column (Dependant Variable: y).
-        palette (str): The color palette to use (default: "magma").
-        filename (str): File name to save the plot (default: "{out_var}_vs_{bool_grouping}_distribution.png").
-        title (str): Plot title (default: "Percentage of {Dep_var} by {Ind_var}").
-        xlabel (str): Label for x-axis (default: the grouping variable name).
-        ylabel (str): Label for y-axis (default: "Yes-{Outcome_var} Percentage (%)").
+        title (str): (default: "Percentage of {Dep_var} by {Ind_var}").
+        xlabel (str): (default: f"{bool_grouping}").
+        ylabel (str): (default: "Yes-{Outcome_var} Percentage (%)").
+        filename (str): Saving file name (default: "{out_var}_vs_{bool_grouping}_distribution.png").
+        palette (str): (default: "magma").
     """
     bool_grouping = bool_grouping.replace(' ', '_').lower()
     out_var = out_var.replace(' ', '_').lower()
