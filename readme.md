@@ -1,7 +1,13 @@
+# Mental Health in Tech Industry Analysis Project
+
+## Overview
+
+We could place a brief description of the project’s goal, dataset, and key analyses (descriptive statistics, chi-squared tests, logistic regression, visualizations). Or just drop this part off.
+
 ## Repository Structure
 
 ```
-├── data/                  # Place your raw dataset files here (CSV, JSON, Excel, Parquet)
+├── data/                  # Location of raw dataset files here (CSV, JSON, Excel, Parquet)
 ├── results/               # Generated outputs: visualizations and logs
 ├── loader/                # Data loading and cleaning modules
 │   ├── data_loader.py
@@ -11,19 +17,14 @@
 │   ├── analysis.py
 │   ├── machine_learning.py
 │   └── result_visualizations.py
-├── notebooks/             # Jupyter notebooks (if any) demonstrating workflows
-├── main.py                # Command-line entry point for full pipeline
-└── README.md              # This file
+└── main.py                # Entry point for full pipeline running
 ```
 
 ## Prerequisites
 
 - Python 3.8+  
 - pip (Python package manager)
-- Install dependencies:
-```terminal
-pip install -r requirements.txt
-```
+- Install dependencies: `pip install -r requirements.txt`
 
 ## Data Preparation
 
@@ -97,13 +98,22 @@ Each script can be runned individually as a module. They automatically use the d
 
 #### Available script modules
 
-- `loader.data_loader`
-- `loader.data_cleaner`
-- `loader.standardGender`
-- `core.analysis`
-- `core.machine_learning`
-- `core.result_visualizations`
-- `core.visualization`
+##### loader.data_loader
+
+When run as a module, it attempts to load all supported files in `./data/`, then prints one line per file in the form:
+
+```
+Loaded 'your_dataset.csv' with 1234 records.
+```
+
+If the directory doesn’t exist it creates it and raises a `FileNotFoundError` asking you to add files. 
+
+##### loader.data_cleaner
+##### loader.standardGender
+##### core.analysis
+##### core.machine_learning
+##### core.result_visualizations
+##### core.visualization
 
 ## Reproducing Results
 
