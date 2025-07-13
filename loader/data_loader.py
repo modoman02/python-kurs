@@ -1,19 +1,73 @@
+import os
+import glob
 import pandas as pd
+from typing import Optional
 
-def load_data(file_path: str = "data/survey.csv") -> pd.DataFrame:
+# Mapping of file extensions to pandas loader functions
+def load_file(filepath: str) -> pd.DataFrame:
+    ext = os.path.splitext(filepath)[1].lower()
+    if ext == '.csv':
+        return pd.read_csv(filepath)
+    elif ext in ('.json',):
+        return pd.read_json(filepath)
+    elif ext in ('.xlsx', '.xls'):
+        return pd.read_excel(filepath)
+    else:
+        raise ValueError(f"Unsupported file extension: {ext}")
+
+
+def load_data(path: str = './data', patterns: Optional[list] = None) -> dict:
     """
-    Loads the Mental Health in Tech Survey dataset from a local CSV file.
-    I will have to explain or attach in the ReadME how to load the Data from Kaggle.
-    Obviously here key word: Hard Coded
+    Loads datasets from the specified directory.
 
-    Args: 
-        file_path (str): The path to the CSV file.
-
-    Returns:
-        pd.DataFrame: The loaded dataset. So its ready to go. Obviously this is still locally coded,
-        but this we have to fix later.
+    path (str): Directory to load from.
+    patterns (list): List of file extensions.
+                     If None, defaults to common formats.
+    return: Dict mapping filename to pandas DataFrame.
+    
+    raises FileNotFoundError: If directory is empty (after creation) or no matching files found.
+    raises ValueError: If a file has an unsupported extension.
     """
-    print(f"Loading dataset from {file_path}...")
-    df = pd.read_csv(file_path)
-    print(">>> Dataset loaded successfully")
+    # Default to common dataset patterns
+    if patterns is None:
+        patterns = ['*.csv', '*.json', '*.xlsx', '*.xls']
+
+    # Ensure directory exists
+    if not os.path.isdir(path):
+        os.makedirs(path, exist_ok=True)
+        raise FileNotFoundError(
+            f"Directory '{path}' not found, so it was created. "
+            f"Please add your dataset files ({', '.join(patterns)}) and rerun."
+        )
+
+    # Collect matching files
+    files = []
+    for pat in patterns:
+        files.extend(glob.glob(os.path.join(path, pat)))
+
+    if not files:
+        raise FileNotFoundError(
+            f"No files found in '{path}' matching file extensions: {patterns}."
+        )
+
+    # Load each file
+    df = {}
+    for filepath in files:
+        filename = os.path.basename(filepath)
+        try:
+            data = load_file(filepath)
+        except Exception as e:
+            raise ValueError(f"Failed to load '{filename}': {e}")
+        df[filename] = data
+
     return df
+
+
+if __name__ == '__main__':
+    try:
+        datasets = load_data()
+        for name, df in datasets.items():
+            print(f"Loaded '{name}' with {len(df)} records.")
+    except Exception as e:
+        print(e)
+        raise
