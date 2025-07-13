@@ -39,6 +39,10 @@ This structure is designed to facilitate easy navigation and provide a thorough 
 └── main.py                # Entry point for full pipeline running
 ```
 
+This project is structured into `loader` and `core` packages, each containing Python modules designed for specific data science tasks. 
+
+The choice of libraries like `pandas` for data manipulation, `scikit-learn` for machine learning, and `matplotlib`/`seaborn` for visualization reflects standard practices in Python for data science, ensuring efficiency, readability, and robust analytical capabilities.
+
 ## Prerequisites
 
 - Python 3.8+  
@@ -67,11 +71,17 @@ This will:
 5. Log console output to `results/analysis_results.txt`
 
 
-### Python Functions
+### Detailed Function Descriptions
 
-Individual functions can be imported and used directly:
+Individual functions can be imported and used directly
 
-#### Data Loading
+#### loader Package
+
+This package is responsible for all data ingestion and preprocessing steps, ensuring the raw survey data is transformed into a clean, usable format for analysis.
+
+##### Data Loading
+
+**`data_loader.py`**: This script handles the loading of various data formats (CSV, JSON, Excel) into pandas DataFrames. It includes robust error handling for missing directories or files and allows for flexible file selection by index or exact filename. The use of `os.path` and `glob` for file system interaction demonstrates good practice in managing data sources dynamically.
 
 ```python
 from loader.data_loader import load_data
@@ -84,14 +94,41 @@ raw = load_data(path=\'./data\', selector=\'survey.csv\')
 
 ```
 
-#### Data Cleaning
+##### Data Cleaning
+
+**`data_cleaner.py`**: This script performs crucial data cleaning operations. Key decisions include:
+*   **Column Renaming**: Standardizing column names to lowercase and replacing spaces with underscores (`df.columns.str.lower().str.replace(" ", "_")`) for easier access and consistency.
+*   **Age Handling**: Converting 'Age' to numeric, filtering out unreasonable values (below 18 or above 100), and imputing missing values with the median. While median imputation has statistical implications which raised discussion and scientific curiosity, it's in our opnion a common approach for handling missing numerical data in a straightforward manner.
+*   **Gender Standardization**: Utilizing the `standardGender.py` module to normalize diverse gender entries into 'Female', 'Male', and 'Other'. This is a critical step for categorical data, ensuring consistency and reducing dimensionality for analysis.
+*   **Missing Value Imputation**: Filling missing `work_interfere` values with 'Don\'t know' to maintain data integrity for categorical analysis.
+*   **Boolean Conversion**: Mapping 'Yes'/'No' columns to True/False booleans for `self_employed` and `remote_work`, which is beneficial for machine learning models.
+*   **Column Dropping**: Removing the 'comments' column, as it's typically unstructured text not directly used in quantitative analysis.
 
 ```python
 from loader.data_cleaner import clean_data
 df = clean_data(raw.copy())
 ```
 
-#### Descriptive Analysis
+##### Gender Standardization
+
+**`standardGender.py`**: This specialized script focuses on standardizing the 'gender' column using regular expressions. The use of `re.IGNORECASE | re.VERBOSE` in regex compilation allows for flexible and readable pattern matching, accommodating various user inputs for gender. The `gender_grouping` function systematically categorizes entries into 'Female', 'Male', and 'Other', demonstrating a thoughtful approach to handling sensitive and diverse categorical data.
+
+```python
+from loader.data_loader import load_data
+
+raw_df = load_data()
+raw_df.columns = raw_df.columns.str.lower()
+
+st_df = standardize_gender(raw_df.copy())
+```
+
+#### core Package
+
+This package contains the analytical and visualization components of the project, building upon the cleaned data to extract insights and build predictive models.
+
+##### Descriptive Analysis
+
+**`analysis.py`**: This script performs descriptive statistical analysis and chi-squared tests. The `perform_descriptive_analysis` function provides a quick overview of key demographic and survey responses using `value_counts(normalize=True)` for proportions and `.describe()` for numerical summaries. The `perform_chi_squared_test` function is crucial for assessing associations between categorical variables, providing the chi-squared statistic, p-value, and degrees of freedom. The clear conclusion based on the p-value (< 0.05 for significance) reflects a sound understanding of statistical inference.
 
 ```python
 from core.analysis import perform_descriptive_analysis, perform_chi_squared_test
@@ -100,6 +137,10 @@ perform_chi_squared_test(df, \'treatment\', \'family_history\')
 ```
 
 #### Descriptive Statistic Visualizations
+
+**`visualization.py`**: This module contains functions for generating various descriptive visualizations using `matplotlib` and `seaborn`. The functions are designed to be flexible with parameters for titles, labels, filenames, and color palettes, promoting reusability and customization. The use of `os.makedirs("results", exist_ok=True)` ensures that output directories exist before saving plots, preventing errors. The `plot_categorical_distribution` and `plot_relative_distribution` functions are particularly useful for understanding the distribution of categorical variables and the
+
+Relationship between a boolean outcome and different groups, respectively. The `plot_age_distribution` provides insights into the age demographics of the survey respondents.
 
 ```python
 from core.visualization import (
@@ -145,17 +186,25 @@ plot_age_distribution(df)
 
 #### Machine Learning
 
+**`machine_learning.py`**: This script implements a logistic regression model to predict mental health treatment-seeking behavior. Key aspects include:
+*   **Feature Selection**: A comprehensive list of features is used, covering demographic, employment, and health-related aspects of the survey.
+*   **Data Preparation for ML**: Handling `NaN` values in the target variable, converting boolean columns to integers, and using `pd.get_dummies(drop_first=True)` for one-hot encoding of categorical features. `drop_first=True` prevents multicollinearity, a good practice in regression.
+*   **Model Training**: Utilizing `train_test_split` for proper model evaluation and `LogisticRegression` from `sklearn.linear_model`. The `max_iter` and `solver` parameters are explicitly set for robustness and convergence.
+*   **Evaluation Metrics**: Reporting `accuracy_score` and a detailed `classification_report` (precision, recall, F1-score) provides a comprehensive view of model performance, which is essential for understanding the model's strengths and weaknesses for different classes.
+*   **Coefficient Visualization**: Integration with `logistic_visualization.py` to plot coefficients, offering interpretability of the model's predictions.
+
+**`logistic_visualization.py`**: This script is dedicated to visualizing the coefficients of the logistic regression model. The `plot_logistic_regression_coefficients` function uses `seaborn.barplot` to clearly display the impact of each feature on the likelihood of seeking treatment. The use of `plt.tight_layout()` and `plt.savefig()` ensures plots are well-formatted and saved for reporting.
+
 ```python
 from core.machine_learning import perform_logistic_regression
 perform_logistic_regression(df)
 ```
 
-
 ### Python Modules
 
 Each script can be run individually as a module. They automatically use the dataset and outputs a use example.
 
-`python -m folder.module`
+`python -m package.module`
 
 #### Available script modules
 
@@ -259,45 +308,7 @@ from core.machine_learning import perform_logistic_regression
 perform_logistic_regression(df)
 ```
 
-## Detailed Function Descriptions
 
-This project is structured into `loader` and `core` modules, each containing Python scripts designed for specific data science tasks. The choice of libraries like `pandas` for data manipulation, `scikit-learn` for machine learning, and `matplotlib`/`seaborn` for visualization reflects standard practices in Python for data science, ensuring efficiency, readability, and robust analytical capabilities.
-
-### `loader` Module
-
-This module is responsible for all data ingestion and preprocessing steps, ensuring the raw survey data is transformed into a clean, usable format for analysis.
-
-*   **`data_loader.py`**: This script handles the loading of various data formats (CSV, JSON, Excel) into pandas DataFrames. It includes robust error handling for missing directories or files and allows for flexible file selection by index or exact filename. The use of `os.path` and `glob` for file system interaction demonstrates good practice in managing data sources dynamically.
-
-*   **`data_cleaner.py`**: This script performs crucial data cleaning operations. Key decisions include:
-    *   **Column Renaming**: Standardizing column names to lowercase and replacing spaces with underscores (`df.columns.str.lower().str.replace(" ", "_")`) for easier access and consistency.
-    *   **Age Handling**: Converting 'Age' to numeric, filtering out unreasonable values (below 18 or above 100), and imputing missing values with the median. While median imputation has statistical implications which raised discussion and scientific curiosity, it's in our opnion a common approach for handling missing numerical data in a straightforward manner.
-    *   **Gender Standardization**: Utilizing the `standardGender.py` module to normalize diverse gender entries into 'Female', 'Male', and 'Other'. This is a critical step for categorical data, ensuring consistency and reducing dimensionality for analysis.
-    *   **Missing Value Imputation**: Filling missing `work_interfere` values with 'Don\'t know' to maintain data integrity for categorical analysis.
-    *   **Boolean Conversion**: Mapping 'Yes'/'No' columns to True/False booleans for `self_employed` and `remote_work`, which is beneficial for machine learning models.
-    *   **Column Dropping**: Removing the 'comments' column, as it's typically unstructured text not directly used in quantitative analysis.
-
-*   **`standardGender.py`**: This specialized script focuses on standardizing the 'gender' column using regular expressions. The use of `re.IGNORECASE | re.VERBOSE` in regex compilation allows for flexible and readable pattern matching, accommodating various user inputs for gender. The `gender_grouping` function systematically categorizes entries into 'Female', 'Male', and 'Other', demonstrating a thoughtful approach to handling sensitive and diverse categorical data.
-
-### `core` Module
-
-This module contains the analytical and visualization components of the project, building upon the cleaned data to extract insights and build predictive models.
-
-*   **`analysis.py`**: This script performs descriptive statistical analysis and chi-squared tests. The `perform_descriptive_analysis` function provides a quick overview of key demographic and survey responses using `value_counts(normalize=True)` for proportions and `.describe()` for numerical summaries. The `perform_chi_squared_test` function is crucial for assessing associations between categorical variables, providing the chi-squared statistic, p-value, and degrees of freedom. The clear conclusion based on the p-value (< 0.05 for significance) reflects a sound understanding of statistical inference.
-
-*   **`machine_learning.py`**: This script implements a logistic regression model to predict mental health treatment-seeking behavior. Key aspects include:
-    *   **Feature Selection**: A comprehensive list of features is used, covering demographic, employment, and health-related aspects of the survey.
-    *   **Data Preparation for ML**: Handling `NaN` values in the target variable, converting boolean columns to integers, and using `pd.get_dummies(drop_first=True)` for one-hot encoding of categorical features. `drop_first=True` prevents multicollinearity, a good practice in regression.
-    *   **Model Training**: Utilizing `train_test_split` for proper model evaluation and `LogisticRegression` from `sklearn.linear_model`. The `max_iter` and `solver` parameters are explicitly set for robustness and convergence.
-    *   **Evaluation Metrics**: Reporting `accuracy_score` and a detailed `classification_report` (precision, recall, F1-score) provides a comprehensive view of model performance, which is essential for understanding the model's strengths and weaknesses for different classes.
-    *   **Coefficient Visualization**: Integration with `logistic_visualization.py` to plot coefficients, offering interpretability of the model's predictions.
-
-*   **`logistic_visualization.py`**: This script is dedicated to visualizing the coefficients of the logistic regression model. The `plot_logistic_regression_coefficients` function uses `seaborn.barplot` to clearly display the impact of each feature on the likelihood of seeking treatment. The use of `plt.tight_layout()` and `plt.savefig()` ensures plots are well-formatted and saved for reporting.
-
-*   **`visualization.py`**: This module contains functions for generating various descriptive visualizations using `matplotlib` and `seaborn`. The functions are designed to be flexible with parameters for titles, labels, filenames, and color palettes, promoting reusability and customization. The use of `os.makedirs("results", exist_ok=True)` ensures that output directories exist before saving plots, preventing errors. The `plot_categorical_distribution` and `plot_relative_distribution` functions are particularly useful for understanding the distribution of categorical variables and the
-
-
-relationship between a boolean outcome and different groups, respectively. The `plot_age_distribution` provides insights into the age demographics of the survey respondents.
 
 ## Results and Insights
 
@@ -363,7 +374,7 @@ _All visualizations are saved in the `results/` directory._
 2.  Install dependencies with `pip install -r requirements.txt`.
 3.  Run one of the following:
     *   Full pipeline: `python main.py`
-    *   Step-by-step per module: `python -m folder.module`.
+    *   Step-by-step per module: `python -m package.module`.
 4.  Check `results/` for:
     *   `analysis_results.txt` (console log)
     *   PNG files of plots
