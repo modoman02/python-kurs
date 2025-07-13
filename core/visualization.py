@@ -46,8 +46,8 @@ def plot_categorical_distribution(
     
     safe_filename = (filename or f"{var}_distribution").replace(" ", "_").lower()
     plt.tight_layout()
-    os.makedirs("plots", exist_ok=True)
-    plt.savefig(f"plots/{safe_filename}.png")
+    os.makedirs("results", exist_ok=True)
+    plt.savefig(f"results/{safe_filename}.png")
     plt.close()
 
 # Function to visualize Treatment vs Family History
@@ -82,7 +82,7 @@ def plot_treatment_vs_family_history(df: pd.DataFrame):
     plt.ylabel("Percentage Seeking Treatment (%)")
     plt.ylim(0, 100)
     plt.tight_layout()
-    plt.savefig("plots/treatment_vs_family_history.png")
+    plt.savefig("results/treatment_vs_family_history.png")
     plt.close()
 
 #Function to visualize Age Distribution
@@ -99,7 +99,7 @@ def plot_age_distribution(df: pd.DataFrame):
     plt.xlabel("Age")
     plt.ylabel("Count")
     plt.tight_layout()
-    plt.savefig("plots/age_distribution.png")
+    plt.savefig("results/age_distribution.png")
     plt.close()
 
 def plot_treatment_work_interfere_distribution(df: pd.DataFrame):
@@ -115,7 +115,7 @@ def plot_treatment_work_interfere_distribution(df: pd.DataFrame):
     plt.xlabel("Work Interference")
     plt.ylabel("Count")
     plt.tight_layout()
-    plt.savefig("plots/treatment_work_interfere_distribution.png")
+    plt.savefig("results/treatment_work_interfere_distribution.png")
     plt.close()
 
 #"link" to main.py

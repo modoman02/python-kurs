@@ -28,6 +28,7 @@ def plot_logistic_regression_coefficients(model, feature_names) -> None:
         data=coef_df,
         x='Coefficient',
         y='Feature',
+        hue='Feature',
         palette='coolwarm'
     )
     plt.title(

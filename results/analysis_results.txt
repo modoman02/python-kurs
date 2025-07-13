@@ -107,6 +107,6 @@ weighted avg       0.72      0.71      0.71       376
 Machine learning analysis complete.
 
 Generating visualizations...
-Visualizations generated and saved in the 'plots/' directory.
+Visualizations generated and saved in the 'results/' directory.
 
 Mental Health in Tech Industry Analysis Project Finished.
