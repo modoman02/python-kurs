@@ -167,7 +167,7 @@ Running it executes several plotting functions that each write a PNG into `resul
 ## Reproducing Results
 
 1. Ensure data files are in `data/`.
-2. Install dependencies as above.
+2. Install dependencies with `pip install -r requirements.txt`.
 3. Run one of the following:
    - Full pipeline: `python main.py`
    - Step-by-step per module: `python -m folder.module`.
