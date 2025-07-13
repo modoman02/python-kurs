@@ -37,7 +37,7 @@ def clean_data(df: pd.DataFrame) -> pd.DataFrame:
 
     # Drop 'comments' column
     if "comments" in df.columns:
-        df.drop("comments", axis=1, inplace=True)
+        df = df.drop("comments", axis=1)
 
     # Final cleaned DataFrame
     return df

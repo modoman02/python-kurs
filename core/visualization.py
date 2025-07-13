@@ -12,15 +12,16 @@ import seaborn as sns
 import pandas as pd
 from typing import Optional
 
-# Creates a Categorical Value countplot visualization
+# Creates a categorical value countplot visualization
 def plot_categorical_distribution(
     df: pd.DataFrame,
     var: str,
-    palette: str = "viridis",
-    filename: Optional[str] = None,
+    hue: Optional[str] = None,
     title: Optional[str] = None,
     xlabel: Optional[str] = None,
-    ylabel: str = "Count"
+    ylabel: str = "Count",
+    filename: Optional[str] = None,
+    palette: str = "viridis"
 ):
     """
     Plots the distribution of a categroical variable in the dataset.
@@ -28,61 +29,97 @@ def plot_categorical_distribution(
     Args:
         df (pd.DataFrame): The cleaned DataFrame.
         var (str): The column name to plot.
+        hue (str): Column name to split bars into other sub-groups (default: "var")
         palette (str): The color palette to use (default: "viridis").
-        filename (str): File name to save the plot (default: '{var}_distribution.png').
-        title (str): Plot title (default: 'Distribution of {var}').
+        filename (str): File name to save the plot (default: "{var}_distribution.png").
+        title (str): Plot title (default: "Distribution of {var}").
         xlabel (str): Label for x-axis (default: the variable name).
         ylabel (str): Label for y-axis (default: "Count").
     """
     
+    # Plot construction
     var = var.replace(' ', '_').lower()
+    hue_var = (hue or var).replace(' ', '_').lower() # If hue == None in function args, then hue == var. 
     plt.figure(figsize=(10, 7))
-    sns.countplot(x=var, hue=var, data=df, palette=palette, legend=False)
+    sns.countplot(x=var, hue=hue_var, data=df, palette=palette)
 
+    # Plot titles
     pretty_var = var.replace('_', ' ').title()
-    plt.title(title or f"Distribution of {pretty_var}")
+    if hue:
+        pretty_hue = hue.replace('_', ' ').title()
+        plt.title(title or f"Distribution of {pretty_var} by {pretty_hue} Groups")
+    else:
+        plt.title(title or f"Distribution of {pretty_var}")
+    
     plt.xlabel(xlabel or pretty_var)
     plt.ylabel(ylabel)
-    
+
+    # Plot-file saving
     safe_filename = (filename or f"{var}_distribution").replace(" ", "_").lower()
+    if hue: safe_filename += f"_by_{hue}"
+
     plt.tight_layout()
     os.makedirs("results", exist_ok=True)
     plt.savefig(f"results/{safe_filename}.png")
     plt.close()
 
-# Function to visualize Treatment vs Family History
-def plot_treatment_vs_family_history(df: pd.DataFrame):
+# Creates a relative barplot of boolean values per group
+def plot_relative_distribution(
+    df: pd.DataFrame,
+    grouping_var: str,
+    out_var: str,
+    title: Optional[str] = None,
+    xlabel: Optional[str] = None,
+    ylabel: Optional[str] = None,
+    filename: Optional[str] = None,
+    palette: str = "magma"
+):
     """
-    Plots the relationship between seeking treatment and family history of mental illness.
+    Plots the relation of a boolean variable yes-rate across different groups.
 
     Args:
         df (pd.DataFrame): The cleaned DataFrame.
+        grouping_var (str): Name of the column to group by (Independant Variable: x).
+        out_var (str): Name of the binary outcome column (Dependant Variable: y).
+        palette (str): The color palette to use (default: "magma").
+        filename (str): File name to save the plot (default: "{out_var}_vs_{grouping_var}_distribution.png").
+        title (str): Plot title (default: "Percentage of {Dep_var} by {Ind_var}").
+        xlabel (str): Label for x-axis (default: the grouping variable name).
+        ylabel (str): Label for y-axis (default: "Yes-{Outcome_var} Percentage (%)").
     """
-    # Calculate treatment rate per family history group (TreatmentSearch/Total)
-    treatment_rate = (
-        df[df["treatment"] == "Yes"].groupby("family_history").size() 
-        / df.groupby("family_history").size()
-        ).reset_index(name="treatment_rate")
+    grouping_var = grouping_var.replace(' ', '_').lower()
+    out_var = out_var.replace(' ', '_').lower()
+    # Calculate the positive ("Yes") rate by grouping variable (Group_Yes/Group_Total)
+    yes_rate = (
+        df[df[out_var] == "Yes"].groupby(grouping_var).size() 
+        / df.groupby(grouping_var).size()
+        ).reset_index(name="group_rate")
 
-    # Convert numeric data to percentage
-    treatment_rate["treatment_rate"] *= 100
+    yes_rate["group_rate"] *= 100 # Convert numeric data to percentage
 
-    # Plot
-    plt.figure(figsize=(8, 6))
+    # Plot construction
+    plt.figure(figsize=(10, 7))
     sns.barplot(
-        x="family_history",
-        y="treatment_rate",
-        hue="family_history",
-        data=treatment_rate,
-        palette="magma",
+        x=grouping_var,
+        y="group_rate",
+        hue=grouping_var,
+        data=yes_rate,
+        palette=palette,
         legend=False
-    )    
-    plt.title("Percentage of People Seeking Treatment by Family History")
-    plt.xlabel("Family History of Mental Illness")
-    plt.ylabel("Percentage Seeking Treatment (%)")
-    plt.ylim(0, 100)
+    )
+
+    # Plot titles
+    pretty_x = grouping_var.replace('_', ' ').title()
+    pretty_y = out_var.replace('_', ' ').title()
+    plt.title(title or f"Percentage of {pretty_y} by {pretty_x}")
+    plt.xlabel(xlabel or pretty_x)
+    plt.ylabel(ylabel or f'Yes-{pretty_y} Percentage (%)')
+
+    # Plot-file saving
+    safe_filename = (filename or f"{out_var}_vs_{grouping_var}_distribution").replace(" ", "_").lower()
     plt.tight_layout()
-    plt.savefig("results/treatment_vs_family_history.png")
+    os.makedirs("results", exist_ok=True)
+    plt.savefig(f"results/{safe_filename}.png")
     plt.close()
 
 #Function to visualize Age Distribution
@@ -102,23 +139,7 @@ def plot_age_distribution(df: pd.DataFrame):
     plt.savefig("results/age_distribution.png")
     plt.close()
 
-def plot_treatment_work_interfere_distribution(df: pd.DataFrame):
-    """
-    Plots the distribution of treatment seeking behavior based on work interference.
 
-    Args:
-        df (pd.DataFrame): The cleaned DataFrame.
-    """
-    plt.figure(figsize=(10, 7))
-    sns.countplot(x="work_interfere", hue="treatment", data=df, palette="magma")
-    plt.title("Treatment Seeking Behavior by Work Interference")
-    plt.xlabel("Work Interference")
-    plt.ylabel("Count")
-    plt.tight_layout()
-    plt.savefig("results/treatment_work_interfere_distribution.png")
-    plt.close()
-
-#"link" to main.py
 if __name__ == '__main__':
     from loader.data_loader import load_data
     from loader.data_cleaner import clean_data
@@ -128,6 +149,7 @@ if __name__ == '__main__':
 
     plot_categorical_distribution(cleaned_df, 'gender')
     plot_categorical_distribution(cleaned_df, 'work_interfere')
-    plot_treatment_vs_family_history(cleaned_df)
+    plot_categorical_distribution(cleaned_df, 'work_interfere', 'treatment')
+    plot_relative_distribution(cleaned_df, 'family_history', 'treatment')
+    plot_relative_distribution(cleaned_df, 'work_interfere', 'treatment')
     plot_age_distribution(cleaned_df)
-    plot_treatment_work_interfere_distribution(cleaned_df)

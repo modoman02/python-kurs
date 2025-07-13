@@ -101,7 +101,7 @@ Each script can be runned individually as a module. They automatically use the d
 
 When run as a module, it attempts to load all supported files in `./data/`, then prints one line per file in the form:
 
-```
+```terminal
 Loaded 'your_dataset.csv' with 1234 records.
 ```
 
@@ -120,7 +120,7 @@ It first prints the head of the raw DataFrame, then after cleaning shows:<dl></d
    1. Prints a preview of the DataFrame with genders standardized to "Female", "Male", and "Other".
    2. Lists all original entries grouped into each category, e.g.:
 
-```
+```terminal
 Elements in "Female" group:
 ['Woman', 'F', 'Female']
 
