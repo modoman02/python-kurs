@@ -366,6 +366,10 @@ The generated visualizations provide intuitive representations of the data and r
 *   **`treatment_vs_work_interfere_distribution.png`**: Another relative bar plot demonstrating the relationship between work interference and treatment-seeking, reinforcing the statistical findings.
 *   **`logistic_regression_coefficients.png`**: This bar plot visually represents the coefficients of the logistic regression model, making it easy to understand which features positively or negatively influence the likelihood of seeking mental health treatment.
 
+<div style="display: flex; justify-content: center; align-items: center; gap: 40px;">
+  <figure><img src="https://i.imgur.com/a/6LqwIQu.png" width="700"></figure>
+</div>
+
 _All visualizations are saved in the `results/` directory._
 
 ## Reproducing Results
