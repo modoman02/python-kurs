@@ -201,3 +201,4 @@ Running it executes several plotting functions that each write a PNG into `resul
 ## Troubleshooting
 
 - If `data/` is empty, the loader will create it and prompt you to add files.
+\# Not sure what else to add here, we can remove it
