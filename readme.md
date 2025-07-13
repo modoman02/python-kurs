@@ -121,7 +121,7 @@ plot_age_distribution(df)
 ```
 **Plot Arguments**
 
-* <code>plot_categorical_ditribution(): (</code><dl>
+* <code>plot_categorical_distribution(): (</code><dl>
    * `df: DataFrame,` Standardized/Cleaned Data Frame
    * `var: str,` Column name to plot.
    * `hue: str | None = None,` Column name to split bars into other sub-groups (default: \"var\" → No subgrouping)
@@ -134,7 +134,7 @@ plot_age_distribution(df)
 
 * <code>plot_relative_distribution(): (</code><dl>
    * `df: DataFrame,` Standardized/Cleaned Data Frame
-   * `bool_grouping: str,` Name of the column to group by (Independant Variable: x).
+   * `bool_grouping: str,` Name of the column to group by (Independent Variable: x).
    * `out_var: str,` Name of the binary outcome column (Dependant Variable: y).
    * `title: str | None = None,` Plot title (default: \"Percentage of {Dep_var} by {Ind_var}\").
    * `xlabel: str | None = None,` x-axis label (default: bool_grouping).
@@ -153,7 +153,8 @@ perform_logistic_regression(df)
 
 ### Python Modules
 
-Each script can be runned individually as a module. They automatically use the dataset and outputs a use example. <dl></dl>
+Each script can be run individually as a module. They automatically use the dataset and outputs a use example.
+
 `python -m folder.module`
 
 #### Available script modules
@@ -236,7 +237,7 @@ perform_descriptive_analysis(df)
 perform_chi_squared_test(df, \'treatment\', \'family_history\')
 ```
 
-#### Descriptive Analysys Visualizations
+#### Descriptive Analysis Visualizations
 
 ```python
 from core.visualization import *

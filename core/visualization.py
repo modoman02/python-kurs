@@ -22,7 +22,7 @@ def plot_categorical_distribution(
     palette: str = "viridis"
 ):
     """
-    Plots the distribution of a categroical variable in the dataset.
+    Plots the distribution of a categorical variable in the dataset.
 
     Args:
         df (pd.DataFrame): Standardized/Cleaned Data Frame
@@ -77,7 +77,7 @@ def plot_relative_distribution(
 
     Args:
         df (pd.DataFrame): Standardized/Cleaned Data Frame
-        bool_grouping (str): Name of the column to group by (Independant Variable: x).
+        bool_grouping (str): Name of the column to group by (Independent Variable: x).
         out_var (str): Name of the binary outcome column (Dependant Variable: y).
         title (str): (default: "Percentage of {Dep_var} by {Ind_var}").
         xlabel (str): (default: f"{bool_grouping}").
