@@ -119,7 +119,7 @@ plot_age_distribution(df)
    * `ylabel: str = "Count",` y-axis label (default: "Count").
    * `filename: str | None = None,` Saving file name (default: "{var}_distribution.png").
    * `palette: str = "viridis"` Color palette (default: "viridis").
-   <dl></dl><code>) -> None<code>
+   <dl></dl><code>) -> None<code><dl></dl>
 
 * <code>plot_relative_distribution(): (</code><dl></dl>
    * `df: DataFrame,` Standardized/Cleaned Data Frame
