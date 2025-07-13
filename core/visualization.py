@@ -31,7 +31,7 @@ def plot_categorical_distribution(
         palette (str): The color palette to use (default: "viridis").
         filename (str): File name to save the plot (default: '{var}_distribution.png').
         title (str): Plot title (default: 'Distribution of {var}').
-        xlabel (str): Label for x-axis (default: the column name).
+        xlabel (str): Label for x-axis (default: the variable name).
         ylabel (str): Label for y-axis (default: "Count").
     """
     

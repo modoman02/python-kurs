@@ -51,20 +51,20 @@ def load_data(path: str = './data', patterns: Optional[list] = None) -> dict:
         )
 
     # Load each file
-    df = {}
+    data = {}
     for filepath in files:
         filename = os.path.basename(filepath)
         try:
-            data = load_file(filepath)
+            df = load_file(filepath)
         except Exception as e:
             raise ValueError(f"Failed to load '{filename}': {e}")
-        df[filename] = data
+        data[filename] = df
 
     # If only one dataset, return the DataFrame directly
-    if len(df) == 1:
-        return next(iter(df.values()))
+    if len(data) == 1:
+        return next(iter(data.values()))
 
-    return df
+    return data
 
 
 if __name__ == '__main__':
