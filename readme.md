@@ -23,7 +23,6 @@ We could place a brief description of the project’s goal, dataset, and key ana
 ## Prerequisites
 
 - Python 3.8+  
-- pip (Python package manager)
 - Install dependencies: `pip install -r requirements.txt`
 
 ## Data Preparation
@@ -94,7 +93,7 @@ plot_age_distribution(cleaned)
 ### Python Modules
 
 Each script can be runned individually as a module. They automatically use the dataset and outputs a use example. <dl></dl>
-`python -m <scriptName>`
+`python -m folder.module`
 
 #### Available script modules
 
@@ -132,9 +131,8 @@ Elements in "Male" group:
 * `core.analysis`<dl></dl>
 On execution, it prints:<dl></dl>
 
-   1. Descriptive Statistics section with age (`.describe()`), normalized value‐counts for gender, treatment, work interference, and company size
-   2. One or more **Chi‑squared** Test sections showing the contingency table, chi‑square statistic, p‑value, degrees of freedom, and a conclusion on significance.
-   Allows quickly assess of distributions and associations
+   1. **Descriptive Statistics** section with age (`.describe()`), normalized value‐counts for gender, treatment, work interference, and company size
+   2. One or more **Chi‑squared** Test sections showing the contingency table, chi‑square statistic, p‑value, degrees of freedom, and a conclusion on significance. Allows quickly assess of distributions and associations
 
 * `core.machine_learning`
 
@@ -143,6 +141,7 @@ On execution, it prints:<dl></dl>
    * And it saves a bar‑plot of feature coefficients to `results/logistic_regression_coefficients.png`
 
 * `core.visualization`
+
 Running it executes several plotting functions that each write a PNG into `results/`. No console outputs
 
 ## Reproducing Results
@@ -159,4 +158,3 @@ Running it executes several plotting functions that each write a PNG into `resul
 ## Troubleshooting
 
 - If `data/` is empty, the loader will create it and prompt you to add files.
-- Ensure column names in your dataset match expected fields (e.g., `age`, `gender`, `treatment`). # Not sure of this one
