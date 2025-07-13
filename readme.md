@@ -110,7 +110,7 @@ plot_age_distribution(df)
 ```
 **Plot Arguments**
 
-* <code>plot_categorical_ditribution(): (</code><dl></dl>
+* <code>plot_categorical_ditribution(): (</code><dl>
    * `df: DataFrame,` Standardized/Cleaned Data Frame
    * `var: str,` Column name to plot.
    * `hue: str | None = None,` Column name to split bars into other sub-groups (default: "var" → No subgrouping)
@@ -119,9 +119,9 @@ plot_age_distribution(df)
    * `ylabel: str = "Count",` y-axis label (default: "Count").
    * `filename: str | None = None,` Saving file name (default: "{var}_distribution.png").
    * `palette: str = "viridis"` Color palette (default: "viridis").
-   <dl></dl><code>) -> None<code><dl></dl>
+   </dl><code>) -> None<code>
 
-* <code>plot_relative_distribution(): (</code><dl></dl>
+* <code>plot_relative_distribution(): (</code><dl>
    * `df: DataFrame,` Standardized/Cleaned Data Frame
    * `bool_grouping: str,` Name of the column to group by (Independant Variable: x).
    * `out_var: str,` Name of the binary outcome column (Dependant Variable: y).
@@ -130,7 +130,7 @@ plot_age_distribution(df)
    * `ylabel: str | None = None,` y-axis label (default: out_var).
    * `filename: str | None = None,` Saving file name (default: "{out_var}\_vs_{bool_grouping}_distribution.png").
    * `palette: str = "magma"` Color palette (default: "magma").
-   <dl></dl><code>) -> None<code>
+   </dl><code>) -> None<code>
 
 ### Python Modules
 
