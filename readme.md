@@ -56,38 +56,57 @@ Individual functions can be imported and used directly:
 
 ```python
 from loader.data_loader import load_data
-raw = load_data(path='./data')
+
+# Load the first supported file in ./data
+raw = load_data(path='./data', selector=0) # == load_data()
+
+# Or load by exact filename
+raw = load_data(path='./data', selector='survey.csv')
+
 ```
 
 #### Data Cleaning
 
 ```python
 from loader.data_cleaner import clean_data
-cleaned = clean_data(raw.copy())
+df = clean_data(raw.copy())
 ```
 
 #### Descriptive Analysis
 
 ```python
 from core.analysis import perform_descriptive_analysis, perform_chi_squared_test
-perform_descriptive_analysis(cleaned)
-perform_chi_squared_test(cleaned, 'treatment', 'family_history')
+perform_descriptive_analysis(df)
+perform_chi_squared_test(df, 'treatment', 'family_history')
 ```
 
 #### Machine Learning
 
 ```python
 from core.machine_learning import perform_logistic_regression
-perform_logistic_regression(cleaned)
+perform_logistic_regression(df)
 ```
 
 #### Visualizations
 
 ```python
 from core.result_visualizations import plot_logistic_regression_coefficients
-from core.visualization import plot_categorical_distribution, plot_age_distribution, ...
-plot_categorical_distribution(cleaned, 'gender')
-plot_age_distribution(cleaned)
+from core.visualization import (
+    plot_categorical_distribution,
+    plot_relative_distribution,
+    plot_age_distribution
+)
+
+# Simple countplot:
+plot_categorical_distribution(df, 'gender')
+# Countplot by hue:
+plot_categorical_distribution(df, 'work_interfere', hue='treatment')
+
+# Relative (“yes”‐rate) barplot:
+plot_relative_distribution(df, 'family_history', 'treatment')
+
+# Age histogram by gender:
+plot_age_distribution(df)
 ```
 
 ### Python Modules
@@ -99,10 +118,11 @@ Each script can be runned individually as a module. They automatically use the d
 
 * `loader.data_loader`
 
-When run as a module, it attempts to load all supported files in `./data/`, then prints one line per file in the form:
+When run as a module, it lists all supported files in `./data/`, then prints:
 
 ```terminal
-Loaded 'your_dataset.csv' with 1234 records.
+Loaded <filename> with <n> records.
+Available files (<count>): ['a.csv', 'b.json', …]
 ```
 
 If the directory doesn’t exist it creates it and raises a `FileNotFoundError` asking you to add files. 
@@ -110,7 +130,7 @@ If the directory doesn’t exist it creates it and raises a `FileNotFoundError` 
 * `loader.data_cleaner`<dl></dl>
 It first prints the head of the raw DataFrame, then after cleaning shows:<dl></dl>
 
-   * The first few rows of the cleaned DataFrame
+   * The first few rows of the df DataFrame
    * DataFrame summary (`.info()`)
    * Unique values in the standardized `gender` column
    * Basic age‐distribution statistics
